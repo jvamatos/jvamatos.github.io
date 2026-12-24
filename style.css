@@ -32,7 +32,24 @@ h1 { margin: 0 0 1.5rem; }
 
 .front { padding-top: clamp(3rem, 16vh, 7.5rem); }
 
-.front p { margin-bottom: 1rem; }
+.front section { margin-top: 2.25rem; }
+
+.front h2 { margin: 0 0 0.5rem; line-height: 1.7; }
+
+.front section p, .front section li { margin-bottom: 0.5rem; }
+
+.front section :last-child { margin-bottom: 0; }
+
+.front li { display: block; }
+
+.front li span { white-space: normal; }
+
+.front li span::before { content: "· "; }
+
+@media (min-width: 40rem) {
+  .front section { display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem; }
+  .front h2 { margin: 0; }
+}
 
 .photo { display: block; max-width: 100%; height: auto; margin-bottom: 2.125rem; }
 
