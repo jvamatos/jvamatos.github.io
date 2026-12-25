@@ -36,14 +36,14 @@
     return order.pop();
   }
 
-  function pop() {
+  function pop(src) {
     var img = new Image(), w = innerWidth, h = innerHeight, spot;
     var size = Math.min(w * 0.7, h * 0.65) * (0.5 + Math.random() * 0.6);
     // Six areas of the screen; never the same one twice in a row.
     do { spot = Math.floor(Math.random() * 6); } while (spot === lastSpot);
     lastSpot = spot;
     img.alt = '';
-    img.src = next();
+    img.src = src || next();
     img.style.width = size + 'px';
     img.style.left = ((spot % 3) + 0.1 + Math.random() * 0.8) / 3 * w + 'px';
     img.style.top = (Math.floor(spot / 3) + 0.2 + Math.random() * 0.6) / 2 * h + 'px';
@@ -52,6 +52,12 @@
     layer.appendChild(img);
     if (layer.children.length > 14) layer.firstChild.remove();
   }
+
+  // Called by reviews.js: throws the images of one film on the screen.
+  window.popFilm = function (film) {
+    var own = pics.filter(function (src) { return src.indexOf('/' + film + '-') > 0; });
+    own.forEach(function (src, i) { setTimeout(pop, i * 110, src); });
+  };
 
   addEventListener('scroll', function () {
     var now = performance.now();

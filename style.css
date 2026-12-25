@@ -82,9 +82,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-.rated dt > span, .note > span { color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; }
-
-.rated { margin-top: 1rem; }
+.note > span { color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; }
 
 .home { margin: 0; font-weight: 700; }
 
@@ -234,3 +232,54 @@ figcaption { margin-top: 0.375rem; color: var(--quiet); font-size: 0.875rem; }
   14%, 80% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--turn)) scale(1); }
   100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--turn)) scale(1.06); }
 }
+
+/* The wall of film titles: more stars, bigger title. */
+.films .stars { margin: 2.5rem 0 0.5rem; color: var(--accent); letter-spacing: 0.05em; }
+
+.wall { line-height: 1.25; }
+
+.wall li { display: inline; margin: 0; }
+
+.wall li:not(:last-child)::after { content: "\00a0/ "; color: #bbbbbb; font-weight: 400; }
+
+.films .wall a { font-weight: 700; text-decoration: none; }
+
+.films .wall a:hover, .films .wall [aria-current] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 0.08em; }
+
+.films .wall .read:not([aria-current]):not(:hover) { color: #8a8a8a; }
+
+.s5 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -0.02em; line-height: 1.1; }
+.s45 { font-size: clamp(1.625rem, 4.6vw, 2.375rem); letter-spacing: -0.015em; line-height: 1.15; }
+.s4 { font-size: clamp(1.375rem, 3.6vw, 1.75rem); letter-spacing: -0.01em; }
+.s35 { font-size: 1.25rem; }
+.s3 { font-size: 1.0625rem; line-height: 1.5; }
+.s25, .s2, .s15, .s1, .s0 { font-size: 0.875rem; line-height: 1.7; }
+
+.surprise { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-decoration-color: #bccdd8; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
+
+/* The review that opens at the bottom of the screen. */
+.review { position: fixed; right: 0; bottom: 0; left: 0; z-index: 2; max-height: 70vh; overflow-y: auto; border-top: 1px solid #dddddd; background: var(--bg); box-shadow: 0 -0.5rem 2rem rgba(0, 0, 0, 0.12); }
+
+.review[hidden] { display: none; }
+
+.review > div { max-width: 52.375rem; margin: 0 auto; padding: 1.25rem 1.5rem 1.5rem; }
+
+.review-title { margin: 0 0 0.5rem; color: var(--quiet); }
+
+.review-title b { color: var(--text); }
+
+.review-title span { color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; }
+
+.review-text p { font-size: 1.25rem; line-height: 1.5; margin-bottom: 0.75rem; }
+
+.review-text.long p { font-size: 1rem; line-height: 1.7; }
+
+.review nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1rem; }
+
+.review button { padding: 0.375rem 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
+
+.review [data-do="close"] { margin-left: auto; }
+
+.review nav a { padding: 0.375rem 0; }
+
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
