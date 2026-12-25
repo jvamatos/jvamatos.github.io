@@ -115,11 +115,11 @@ figure { margin: 0; }
 /* Rows go wider than the text; every photo in a row has the same height. */
 .photos {
   width: min(75rem, 100vw - 3rem);
-  margin: 2.5rem 0 0 50%;
+  margin: 1rem 0 0 50%;
   transform: translateX(-50%);
 }
 
-.row { display: flex; flex-wrap: wrap; gap: 1.25rem 0.75rem; margin-bottom: 1.25rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
 
 .row figure { flex: var(--r) 1 40%; min-width: 0; }
 
