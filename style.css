@@ -82,6 +82,10 @@ a {
   text-underline-offset: 0.2em;
 }
 
+.rated dt > span, .note > span { color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; }
+
+.rated { margin-top: 1rem; }
+
 .home { margin: 0; font-weight: 700; }
 
 .home a, .films dt a, .films li a { color: inherit; }
