@@ -1,10 +1,15 @@
-// Opens a photo in a viewer: arrows, swipe, or pick one from the strip.
+// Opens a photo in a viewer. Click its right side for the next one, its left
+// side for the one before; or use the arrows, swipe, or pick from the strip.
 (function () {
   var links = [].slice.call(document.querySelectorAll('.photos a'));
-  var box = document.createElement('dialog');
-  if (!links.length || !box.showModal) return;
+  var main = document.querySelector('main');
+  var box = document.createElement('div');
+  if (!links.length) return;
 
   box.className = 'viewer';
+  box.hidden = true;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-label', 'Photo viewer');
   box.innerHTML =
     '<p class="viewer-top"><span aria-live="polite"></span><button type="button" data-do="close">Close</button></p>' +
@@ -52,7 +57,6 @@
     // The small photo is already loaded, so show it until the big one arrives.
     big.src = small.currentSrc || small.src;
     big.alt = small.alt;
-    big.style.setProperty('--r', small.getAttribute('width') / small.getAttribute('height'));
     var full = new Image();
     full.onload = function () { if (now === wanted) big.src = full.src; };
     full.src = link.href;
@@ -74,23 +78,25 @@
   }
 
   function open(i) {
-    box.showModal();
+    box.hidden = false;
+    main.inert = true;
     document.documentElement.style.overflow = 'hidden';
     show(i);
+    stage.querySelector('[data-do=next]').focus({ preventScroll: true });
     // Lets the phone's back button close the viewer instead of leaving the page.
     history.pushState({ viewer: true }, '');
   }
 
   function close() { history.back(); }
 
-  window.addEventListener('popstate', function () { if (box.open) box.close(); });
-
-  box.addEventListener('close', function () {
+  window.addEventListener('popstate', function () {
+    if (box.hidden) return;
+    box.hidden = true;
+    main.inert = false;
     document.documentElement.style.overflow = '';
     links[now].scrollIntoView({ block: 'center' });
     links[now].focus({ preventScroll: true });
   });
-  box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
 
   links.forEach(function (link, i) {
     link.addEventListener('click', function (e) {
@@ -102,14 +108,21 @@
 
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button');
-    if (!b) { if (e.target === stage) close(); return; }
+    if (!b) {
+      if (e.target === big) {
+        var r = big.getBoundingClientRect();
+        show(now + (e.clientX < r.left + r.width / 2 ? -1 : 1));
+      }
+      return;
+    }
     if (b.dataset.i) show(+b.dataset.i);
     else if (b.dataset.do === 'close') close();
     else show(now + (b.dataset.do === 'next' ? 1 : -1));
   });
 
-  box.addEventListener('keydown', function (e) {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Escape') close();
     if (e.key === 'ArrowRight') { e.preventDefault(); show(now + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(now - 1); }
   });
