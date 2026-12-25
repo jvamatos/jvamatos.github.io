@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Films · João Alvarez Matos</title>
   <meta name="description" content="The films João Alvarez Matos gave five stars, and what he wrote after watching.">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <link rel="icon" href="icon.png?v=2" sizes="180x180" type="image/png">
   <link rel="apple-touch-icon" href="icon.png?v=2">
   <meta property="og:type" content="website">
@@ -18,173 +18,160 @@
   <meta property="og:image:alt" content="João Alvarez Matos, Lisbon">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="dark">
   <main class="films">
     <p class="home"><a href="index.html">João Alvarez Matos</a></p>
 
     <h1>Films</h1>
 
     <p>I’ve rated 290 films and given five stars to only 13. I don’t know much about cinema. I just like to write something down before I forget how it felt.</p>
-    <p>I do it on <a href="https://letterboxd.com/reiquina/">Letterboxd</a>, in Portuguese. These are translations.</p>
-    <p class="note">Last one I watched: <a href="https://boxd.it/xG0M">Wild Horse Nine</a>, November 2026 <span role="img" aria-label="4 out of 5 stars">★★★★</span></p>
+    <p>I write in Portuguese, on <a href="https://letterboxd.com/reiquina/">Letterboxd</a>, so here you get subtitles.</p>
 
-    <p>Here’s what I wrote about 107 of them. The bigger the title, the more I liked it. Click one to read it, or <button type="button" class="surprise" hidden>let me pick one for you</button>.</p>
+    <div class="cinema" hidden>
+      <div class="screen">
+        <img class="frame" alt="">
+        <p class="titlecard"></p>
+        <p class="subtitle" aria-hidden="true"></p>
+      </div>
+      <div class="booth">
+        <p class="now"><b></b> <span class="year"></span> <span class="given"></span></p>
+        <p class="controls">
+          <button type="button" data-do="prev" aria-label="Previous film">←</button>
+          <button type="button" data-do="play">Pause</button>
+          <button type="button" data-do="next" aria-label="Next film">→</button>
+          <button type="button" data-do="lucky">Surprise me</button>
+        </p>
+      </div>
+      <details><summary>Read it as text</summary><div class="script"></div></details>
+    </div>
 
-    <h2 class="stars" aria-label="Five stars">★★★★★</h2>
-    <ul class="wall s5">
-      <li><a href="https://boxd.it/Arw0" data-year="2022" data-stars="★★★★★" data-pics="aftersun" data-review="First time: no stars, because I’m afraid to rate it. Just that.//Second time: the film gets me to four stars. The ending to five. It can’t be explained.//Third time: good things come in threes, thanks to Mescal.">Aftersun</a></li>
-      <li><a href="https://boxd.it/oNB8" data-year="2023" data-stars="★★★★★" data-pics="past-lives" data-review="First time: hand over the Oscars already.//Second time: now at the cinema. Masterpiece &lt;3//Third time: every time I see this film I realise I still haven’t reached the big conclusion. I always need one more time, one more try, two more free hours. It’s an incredible film, so well thought out, and even in its silences it says so much.//About the story, I think Arthur’s position is one of my biggest fears: being the villain of someone’s past story. I know it doesn’t seem to mean much, but if you watch it, you’ll understand. It’s a position of inertia and insignificance, when things seem to be slipping through our fingers and, morally, we can’t do anything.">Past Lives</a></li>
-      <li><a href="https://boxd.it/ioLA" data-year="2020" data-stars="★★★★★" data-pics="soul" data-review="Very, very, very good.">Soul</a></li>
-      <li><a href="https://boxd.it/hTha" data-year="2019" data-stars="★★★★★" data-pics="parasite" data-review="The best take on being “just one more” that I’ve ever seen. Bong Joon-ho, what a ridiculous film.//PS: until next time, I have to try Ram-Don. It looks incredible.">Parasite</a></li>
-      <li><a href="https://boxd.it/tNWU" data-year="2023" data-stars="★★★★★" data-pics="poor-things" data-review="It’s almost shocking how it fits so many themes into one film. Absurdly good. In 20 years it will be on the list of classics. Until then, they’ll call it weird.">Poor Things</a></li>
-      <li><a href="https://boxd.it/2auI" data-year="1957" data-stars="★★★★★" data-pics="12-angry-men" data-review="Guilty.">12 Angry Men</a></li>
-      <li><a href="https://boxd.it/Off0" data-year="2025" data-stars="★★★★★" data-pics="marty-supreme" data-review="It’s not a film, it’s a lifestyle.">Marty Supreme</a></li>
+    <p class="filters" hidden>
+      <button type="button" data-min="0" data-max="5" aria-pressed="true">All 107</button>
+      <button type="button" data-min="4.5" data-max="5" aria-pressed="false">Loved</button>
+      <button type="button" data-min="3.5" data-max="4" aria-pressed="false">Liked</button>
+      <button type="button" data-min="2.5" data-max="3" aria-pressed="false">Meh</button>
+      <button type="button" data-min="0.5" data-max="2" aria-pressed="false">No, thanks</button>
+    </p>
+    <ul class="contact">
+      <li><a href="https://boxd.it/Arw0" data-year="2022" data-stars="★★★★★" data-value="5" data-frames="aftersun:7" data-review="First time: no stars, because I’m afraid to rate it. Just that.//Second time: the film gets me to four stars. The ending to five. It can’t be explained.//Third time: good things come in threes, thanks to Mescal."><img src="films/small/aftersun.jpg" alt="" width="256" height="144" loading="lazy"><span>Aftersun</span></a></li>
+      <li><a href="https://boxd.it/oNB8" data-year="2023" data-stars="★★★★★" data-value="5" data-frames="past-lives:9" data-review="First time: hand over the Oscars already.//Second time: now at the cinema. Masterpiece &lt;3//Third time: every time I see this film I realise I still haven’t reached the big conclusion. I always need one more time, one more try, two more free hours. It’s an incredible film, so well thought out, and even in its silences it says so much.//About the story, I think Arthur’s position is one of my biggest fears: being the villain of someone’s past story. I know it doesn’t seem to mean much, but if you watch it, you’ll understand. It’s a position of inertia and insignificance, when things seem to be slipping through our fingers and, morally, we can’t do anything."><img src="films/small/past-lives.jpg" alt="" width="256" height="144" loading="lazy"><span>Past Lives</span></a></li>
+      <li><a href="https://boxd.it/ioLA" data-year="2020" data-stars="★★★★★" data-value="5" data-frames="soul:4" data-review="Very, very, very good."><img src="films/small/soul.jpg" alt="" width="256" height="144" loading="lazy"><span>Soul</span></a></li>
+      <li><a href="https://boxd.it/hTha" data-year="2019" data-stars="★★★★★" data-value="5" data-frames="parasite:7" data-review="The best take on being “just one more” that I’ve ever seen. Bong Joon-ho, what a ridiculous film.//PS: until next time, I have to try Ram-Don. It looks incredible."><img src="films/small/parasite.jpg" alt="" width="256" height="144" loading="lazy"><span>Parasite</span></a></li>
+      <li><a href="https://boxd.it/tNWU" data-year="2023" data-stars="★★★★★" data-value="5" data-frames="poor-things:8" data-review="It’s almost shocking how it fits so many themes into one film. Absurdly good. In 20 years it will be on the list of classics. Until then, they’ll call it weird."><img src="films/small/poor-things.jpg" alt="" width="256" height="144" loading="lazy"><span>Poor Things</span></a></li>
+      <li><a href="https://boxd.it/2auI" data-year="1957" data-stars="★★★★★" data-value="5" data-frames="12-angry-men:1" data-review="Guilty."><img src="films/small/12-angry-men.jpg" alt="" width="256" height="144" loading="lazy"><span>12 Angry Men</span></a></li>
+      <li><a href="https://boxd.it/Off0" data-year="2025" data-stars="★★★★★" data-value="5" data-frames="marty-supreme:4" data-review="It’s not a film, it’s a lifestyle."><img src="films/small/marty-supreme.jpg" alt="" width="256" height="144" loading="lazy"><span>Marty Supreme</span></a></li>
+      <li><a href="https://boxd.it/4KHC" data-year="2015" data-stars="★★★★½" data-value="4.5" class="card" data-review="It made me think. Well done, Pixar."><span>Inside Out</span></a></li>
+      <li><a href="https://boxd.it/oyws" data-year="2021" data-stars="★★★★½" data-value="4.5" data-frames="the-worst-person-in-the-world:1" data-review="Problems of a generation with no memories of the past. At least until things go wrong."><img src="films/small/the-worst-person-in-the-world.jpg" alt="" width="256" height="144" loading="lazy"><span>The Worst Person in the World</span></a></li>
+      <li><a href="https://boxd.it/cjr4" data-year="2022" data-stars="★★★★½" data-value="4.5" data-frames="top-gun-maverick:1" data-review="Completely incredible."><img src="films/small/top-gun-maverick.jpg" alt="" width="256" height="144" loading="lazy"><span>Top Gun: Maverick</span></a></li>
+      <li><a href="https://boxd.it/2ahY" data-year="1997" data-stars="★★★★½" data-value="4.5" data-frames="good-will-hunting:1" data-review="Matt Damon and Robin Williams have a hell of a chemistry. The dialogue had everything it needed to be a cliché, and it wasn’t. I’ll probably watch it again and rate it better."><img src="films/small/good-will-hunting.jpg" alt="" width="256" height="144" loading="lazy"><span>Good Will Hunting</span></a></li>
+      <li><a href="https://boxd.it/ugoM" data-year="2022" data-stars="★★★★½" data-value="4.5" data-frames="the-fabelmans:1" data-review="I watched it the day after it won a Golden Globe. I see why. What a film."><img src="films/small/the-fabelmans.jpg" alt="" width="256" height="144" loading="lazy"><span>The Fabelmans</span></a></li>
+      <li><a href="https://boxd.it/hErk" data-year="2018" data-stars="★★★★½" data-value="4.5" class="card" data-review="A Steinway grand, a bottle of Cutty Sark, a driver like Tony, and I’m ready to give this film five stars.//A good portrait of a backward society, with good touches of humour. It’s nice to see how the characters balance each other: a privileged man with no culture and a segregated wise one."><span>Green Book</span></a></li>
+      <li><a href="https://boxd.it/H08" data-year="2022" data-stars="★★★★½" data-value="4.5" data-frames="all-quiet-on-the-western-front-2022:1" data-review="Oh, this film in IMAX… Jesus."><img src="films/small/all-quiet-on-the-western-front-2022.jpg" alt="" width="256" height="144" loading="lazy"><span>All Quiet on the Western Front</span></a></li>
+      <li><a href="https://boxd.it/jpmy" data-year="2019" data-stars="★★★★½" data-value="4.5" class="card" data-review="I can’t explain it."><span>Waves</span></a></li>
+      <li><a href="https://boxd.it/780m" data-year="2014" data-stars="★★★★½" data-value="4.5" data-frames="nightcrawler:1" data-review="Impressive how the film keeps evolving. When the same scene gets a different meaning, I always smile at the screen.//HOW WAS JAKE GYLLENHAAL NOT EVEN NOMINATED for the Oscars!!!"><img src="films/small/nightcrawler.jpg" alt="" width="256" height="144" loading="lazy"><span>Nightcrawler</span></a></li>
+      <li><a href="https://boxd.it/y4qa" data-year="2022" data-stars="★★★★½" data-value="4.5" data-frames="close:1" data-review="Having different personalities and ways of seeing the world can cost a lot. A great look at relationships at every level, right up to the key moment. Silences that make you think."><img src="films/small/close.jpg" alt="" width="256" height="144" loading="lazy"><span>Close</span></a></li>
+      <li><a href="https://boxd.it/acjI" data-year="2017" data-stars="★★★★½" data-value="4.5" data-frames="the-greatest-showman:1" data-review="The only musical I can stand and whose songs I sing, making the mistake of looking like an overexcited teenager."><img src="films/small/the-greatest-showman.jpg" alt="" width="256" height="144" loading="lazy"><span>The Greatest Showman</span></a></li>
+      <li><a href="https://boxd.it/q2VY" data-year="2020" data-stars="★★★★½" data-value="4.5" class="card" data-review="What bothers me about this mini-series isn’t that it’s so real. It’s real enough that, in every scene that could go well, I know from the start it won’t.//Communicate, please."><span>Normal People</span></a></li>
+      <li><a href="https://boxd.it/27ww" data-year="2007" data-stars="★★★★½" data-value="4.5" class="card" data-review="I confirm."><span>Ratatouille</span></a></li>
+      <li><a href="https://boxd.it/4VZ8" data-year="2014" data-stars="★★★★½" data-value="4.5" data-frames="interstellar:1" data-review="We have to respect the classics."><img src="films/small/interstellar.jpg" alt="" width="256" height="144" loading="lazy"><span>Interstellar</span></a></li>
+      <li><a href="https://boxd.it/BPEO" data-year="2024" data-stars="★★★★½" data-value="4.5" class="card" data-review="This isn’t a work of art, it’s a reminder."><span>I’m Still Here</span></a></li>
+      <li><a href="https://boxd.it/2BiY" data-year="2011" data-stars="★★★★" data-value="4" class="card" data-review="A good film, and one that makes you think about whether you can have a terrible life and still be generous."><span>Detachment</span></a></li>
+      <li><a href="https://boxd.it/dX0" data-year="2010" data-stars="★★★★" data-value="4" data-frames="the-kings-speech:1" data-review="Speaking in critical moments isn’t easy. With a speech problem, which goes far beyond speech, it’s even harder. A beautiful look at someone who knows how to help. And good for those who accept being helped."><img src="films/small/the-kings-speech.jpg" alt="" width="256" height="144" loading="lazy"><span>The King’s Speech</span></a></li>
+      <li><a href="https://boxd.it/2a9q" data-year="1999" data-stars="★★★★" data-value="4" data-frames="fight-club:1" data-review="I need 15 days to understand everything.//I’m editing this three days later. OK, I really liked it."><img src="films/small/fight-club.jpg" alt="" width="256" height="144" loading="lazy"><span>Fight Club</span></a></li>
+      <li><a href="https://boxd.it/v2uy" data-year="2021" data-stars="★★★★" data-value="4" data-frames="bo-burnham-inside:1" data-review="A mess that keeps him organised. That, and the whole production. My God."><img src="films/small/bo-burnham-inside.jpg" alt="" width="256" height="144" loading="lazy"><span>Bo Burnham: Inside</span></a></li>
+      <li><a href="https://boxd.it/m99E" data-year="2021" data-stars="★★★★" data-value="4" data-frames="the-power-of-the-dog:1" data-review="The soundtrack is completely brutal."><img src="films/small/the-power-of-the-dog.jpg" alt="" width="256" height="144" loading="lazy"><span>The Power of the Dog</span></a></li>
+      <li><a href="https://boxd.it/kPRu" data-year="2021" data-stars="★★★★" data-value="4" class="card" data-review="Quiero una familia Madrigal."><span>Encanto</span></a></li>
+      <li><a href="https://boxd.it/u5li" data-year="2022" data-stars="★★★★" data-value="4" class="card" data-review="The conversation made me forget it’s all in black and white."><span>Stutz</span></a></li>
+      <li><a href="https://boxd.it/Arx8" data-year="2022" data-stars="★★★★" data-value="4" class="card" data-review="I feel João Gonzalez is the national team, but playing well. So proud.//Second time: PORTUGAL PORTUGAL PORTUGAL"><span>Ice Merchants</span></a></li>
+      <li><a href="https://boxd.it/kgww" data-year="2021" data-stars="★★★★" data-value="4" class="card" data-review="The scenes with the baby make it even stranger. Don’t be in a hurry to have children, please."><span>The Lost Daughter</span></a></li>
+      <li><a href="https://boxd.it/dGNE" data-year="2017" data-stars="★★★★" data-value="4" data-frames="lady-bird:1" data-review="It would make a great series, but we already have Sex Education for that. The ending made me think more than I expected, honestly."><img src="films/small/lady-bird.jpg" alt="" width="256" height="144" loading="lazy"><span>Lady Bird</span></a></li>
+      <li><a href="https://boxd.it/kIky" data-year="2019" data-stars="★★★★" data-value="4" data-frames="the-farewell:1" data-review="I was expecting something that would hit me harder, for personal reasons. Even so, a nice one."><img src="films/small/the-farewell.jpg" alt="" width="256" height="144" loading="lazy"><span>The Farewell</span></a></li>
+      <li><a href="https://boxd.it/tw4c" data-year="2022" data-stars="★★★★" data-value="4" data-frames="the-whale:1" data-review="“…because I knew that the author was just trying to save us from his own sad story, just for a little while.”"><img src="films/small/the-whale.jpg" alt="" width="256" height="144" loading="lazy"><span>The Whale</span></a></li>
+      <li><a href="https://boxd.it/d6bE" data-year="2016" data-stars="★★★★" data-value="4" data-frames="moonlight:1" data-review="“I don’t apologise for my privilege. But I don’t find excuses for it either.” João Marecos"><img src="films/small/moonlight.jpg" alt="" width="256" height="144" loading="lazy"><span>Moonlight</span></a></li>
+      <li><a href="https://boxd.it/C53O" data-year="2022" data-stars="★★★★" data-value="4" class="card" data-review="What a punch of reality."><span>Great Yarmouth: Provisional Figures</span></a></li>
+      <li><a href="https://boxd.it/wUow" data-year="2023" data-stars="★★★★" data-value="4" data-frames="oppenheimer:1" data-review="Released three or four months later, Cillian Murphy would have walked to the Oscar."><img src="films/small/oppenheimer.jpg" alt="" width="256" height="144" loading="lazy"><span>Oppenheimer</span></a></li>
+      <li><a href="https://boxd.it/4O24" data-year="2013" data-stars="★★★★" data-value="4" data-frames="her:1" data-review="“There will be a piece of you in me always, and I’m grateful for that.”"><img src="films/small/her.jpg" alt="" width="256" height="144" loading="lazy"><span>Her</span></a></li>
+      <li><a href="https://boxd.it/glS" data-year="2011" data-stars="★★★★" data-value="4" data-frames="moneyball:1" data-review="Trust the process."><img src="films/small/moneyball.jpg" alt="" width="256" height="144" loading="lazy"><span>Moneyball</span></a></li>
+      <li><a href="https://boxd.it/azpY" data-year="2018" data-stars="★★★★" data-value="4" data-frames="spider-man-into-the-spider-verse:1" data-review="Film paused.//“That person who helps others simply because it should or must be done… is indeed, without a doubt, a real superhero.” Stan Lee"><img src="films/small/spider-man-into-the-spider-verse.jpg" alt="" width="256" height="144" loading="lazy"><span>Spider-Man: Into the Spider-Verse</span></a></li>
+      <li><a href="https://boxd.it/ATh8" data-year="2023" data-stars="★★★★" data-value="4" data-frames="perfect-days:1" data-review="We’re not used to films with this rhythm."><img src="films/small/perfect-days.jpg" alt="" width="256" height="144" loading="lazy"><span>Perfect Days</span></a></li>
+      <li><a href="https://boxd.it/zmrM" data-year="2023" data-stars="★★★★" data-value="4" data-frames="io-capitano:1" data-review="European and white. What damn luck."><img src="films/small/io-capitano.jpg" alt="" width="256" height="144" loading="lazy"><span>Io Capitano</span></a></li>
+      <li><a href="https://boxd.it/gHp0" data-year="2023" data-stars="★★★★" data-value="4" data-frames="killers-of-the-flower-moon:1" data-review="Congratulations, Scorsese."><img src="films/small/killers-of-the-flower-moon.jpg" alt="" width="256" height="144" loading="lazy"><span>Killers of the Flower Moon</span></a></li>
+      <li><a href="https://boxd.it/2b4m" data-year="2001" data-stars="★★★★" data-value="4" data-frames="spirited-away:8" data-review="After reading 200 articles on Japanese mythology, I think I still need 200 more to get there. Even so, we can agree that this Miyazaki and his Studio Ghibli make magic.//PS: please do one of those screenings with a live orchestra for this. It will be worth it."><img src="films/small/spirited-away.jpg" alt="" width="256" height="144" loading="lazy"><span>Spirited Away</span></a></li>
+      <li><a href="https://boxd.it/gJsA" data-year="2023" data-stars="★★★★" data-value="4" data-frames="the-zone-of-interest:1" data-review="You don’t like a film like this. You can say it’s a brutal way of showing one of the worst atrocities in human history, but like it, no.//The last scene is, for me, the best of all."><img src="films/small/the-zone-of-interest.jpg" alt="" width="256" height="144" loading="lazy"><span>The Zone of Interest</span></a></li>
+      <li><a href="https://boxd.it/eCuA" data-year="2017" data-stars="★★★★" data-value="4" data-frames="columbus:1" data-review="“I thought you hated architecture.”//“I do. But I’m interested in what moves you.”"><img src="films/small/columbus.jpg" alt="" width="256" height="144" loading="lazy"><span>Columbus</span></a></li>
+      <li><a href="https://boxd.it/2aVE" data-year="1971" data-stars="★★★★" data-value="4" data-frames="a-clockwork-orange:1" data-review="I saw it at a film festival with a friend. The idea that it was once a banned film gives it another magic, even if I don’t think it’s spectacular. Freedom is really very good, and living without it would be a pain.//Against extremism always, for freedom always."><img src="films/small/a-clockwork-orange.jpg" alt="" width="256" height="144" loading="lazy"><span>A Clockwork Orange</span></a></li>
+      <li><a href="https://boxd.it/AO8q" data-year="2024" data-stars="★★★★" data-value="4" class="card" data-review="“The Pope had doubts about God?”//“Never about God. What he had lost faith in was the Church.”"><span>Conclave</span></a></li>
+      <li><a href="https://boxd.it/FC5u" data-year="2024" data-stars="★★★★" data-value="4" class="card" data-review="Before I watch a film, I like to come to Letterboxd and see the stars people left. This is one of those that film lovers give 2 or 3 stars and everyone else gives 4 or 5. I was curious about why it splits people between those who go to the Nimas and those who prefer Oeiras Parque.//I hadn’t watched films for a long time, so I gave it a chance of one hour and forty-seven minutes. I like the genre, and some of my favourite films are part of it, but they don’t run parallel to my life. I could never point at one film and say “this is me”.//This one doesn’t do that either, but it makes me a bit anxious, thinking about how likely any of these situations is. It didn’t disappoint me, and it didn’t enchant me. From A24, after Past Lives or Moonlight, I expected something deeper, even if it’s deep enough to hold anyone who, like me, is a control freak and lives with these worries."><span>We Live in Time</span></a></li>
+      <li><a href="https://boxd.it/1EmM" data-year="2009" data-stars="★★★★" data-value="4" data-frames="500-days-of-summer:1" data-review="“What I was never sure of with you.”"><img src="films/small/500-days-of-summer.jpg" alt="" width="256" height="144" loading="lazy"><span>(500) Days of Summer</span></a></li>
+      <li><a href="https://boxd.it/h714" data-year="2021" data-stars="★★★½" data-value="3.5" class="card" data-review="The first of the Kingsman films I saw, and I liked it. It makes you want to dress up all smart."><span>The King’s Man</span></a></li>
+      <li><a href="https://boxd.it/hIgA" data-year="2019" data-stars="★★★½" data-value="3.5" class="card" data-review="Slow, but nice."><span>The Boy Who Harnessed the Wind</span></a></li>
+      <li><a href="https://boxd.it/bYJQ" data-year="2017" data-stars="★★★½" data-value="3.5" data-frames="coco:1" data-review="“Nothing’s more important than family.”"><img src="films/small/coco.jpg" alt="" width="256" height="144" loading="lazy"><span>Coco</span></a></li>
+      <li><a href="https://boxd.it/3ZqO" data-year="2014" data-stars="★★★½" data-value="3.5" data-frames="the-grand-budapest-hotel:1" data-review="Ridiculous shots. I loved it."><img src="films/small/the-grand-budapest-hotel.jpg" alt="" width="256" height="144" loading="lazy"><span>The Grand Budapest Hotel</span></a></li>
+      <li><a href="https://boxd.it/28dA" data-year="2008" data-stars="★★★½" data-value="3.5" data-frames="iron-man:1" data-review="The first Marvel film I ever saw. We’re off to a good start."><img src="films/small/iron-man.jpg" alt="" width="256" height="144" loading="lazy"><span>Iron Man</span></a></li>
+      <li><a href="https://boxd.it/oCkK" data-year="2022" data-stars="★★★½" data-value="3.5" data-frames="glass-onion:1" data-review="“You would lie for a lie, but you wouldn’t lie for the truth.”"><img src="films/small/glass-onion.jpg" alt="" width="256" height="144" loading="lazy"><span>Glass Onion</span></a></li>
+      <li><a href="https://boxd.it/2a3i" data-year="2006" data-stars="★★★½" data-value="3.5" class="card" data-review="When you try to be too many things at once, you end up being none. This film is that."><span>The Da Vinci Code</span></a></li>
+      <li><a href="https://boxd.it/kjMW" data-year="2022" data-stars="★★★½" data-value="3.5" data-frames="guillermo-del-toros-pinocchio:1" data-review="A bit lunatic."><img src="films/small/guillermo-del-toros-pinocchio.jpg" alt="" width="256" height="144" loading="lazy"><span>Guillermo del Toro’s Pinocchio</span></a></li>
+      <li><a href="https://boxd.it/h4cS" data-year="2019" data-stars="★★★½" data-value="3.5" data-frames="joker:1" data-review="I still can’t reach the mind of Arthur Fleck."><img src="films/small/joker.jpg" alt="" width="256" height="144" loading="lazy"><span>Joker</span></a></li>
+      <li><a href="https://boxd.it/sS1W" data-year="2023" data-stars="★★★½" data-value="3.5" class="card" data-review="Watching a film on a computer where I’m inside a computer isn’t that bad. It does get ridiculous at some point."><span>Missing</span></a></li>
+      <li><a href="https://boxd.it/iXj2" data-year="2019" data-stars="★★★½" data-value="3.5" class="card" data-review="“Each of us is more than the worst thing we’ve ever done.”"><span>Just Mercy</span></a></li>
+      <li><a href="https://boxd.it/EL0G" data-year="2023" data-stars="★★★½" data-value="3.5" class="card" data-review="Good humour. “In a land of actresses, it’s the clown who gets screwed.”"><span>Living Bad</span></a></li>
+      <li><a href="https://boxd.it/37pC" data-year="2012" data-stars="★★★½" data-value="3.5" data-frames="life-of-pi:1" data-review="Back to this one because of Coldplay. Thank you."><img src="films/small/life-of-pi.jpg" alt="" width="256" height="144" loading="lazy"><span>Life of Pi</span></a></li>
+      <li><a href="https://boxd.it/z4eg" data-year="2023" data-stars="★★★½" data-value="3.5" data-frames="saltburn:1" data-review="It’s hard to beat what Bong Joon-ho did to the aristocracy in Parasite. Even so, after The Banshees of Inisherin, Barry Keoghan does well."><img src="films/small/saltburn.jpg" alt="" width="256" height="144" loading="lazy"><span>Saltburn</span></a></li>
+      <li><a href="https://boxd.it/29ry" data-year="1988" data-stars="★★★½" data-value="3.5" data-frames="who-framed-roger-rabbit:1" data-review="Miyazaki, western style. Fantastic for 1988."><img src="films/small/who-framed-roger-rabbit.jpg" alt="" width="256" height="144" loading="lazy"><span>Who Framed Roger Rabbit</span></a></li>
+      <li><a href="https://boxd.it/yNyo" data-year="2023" data-stars="★★★½" data-value="3.5" data-frames="the-wonderful-story-of-henry-sugar:1" data-review="Much shorter and much better than Asteroid City."><img src="films/small/the-wonderful-story-of-henry-sugar.jpg" alt="" width="256" height="144" loading="lazy"><span>The Wonderful Story of Henry Sugar</span></a></li>
+      <li><a href="https://boxd.it/vBZm" data-year="2023" data-stars="★★★½" data-value="3.5" data-frames="robot-dreams:1" data-review="“Each one told me the truth. Each one told me their reasons. Both were right.” Fernando Pessoa"><img src="films/small/robot-dreams.jpg" alt="" width="256" height="144" loading="lazy"><span>Robot Dreams</span></a></li>
+      <li><a href="https://boxd.it/BINY" data-year="2023" data-stars="★★★½" data-value="3.5" class="card" data-review="Anatomy of a Fall, the Disney Channel version. Even so, it shows how important it is to understand which fights we want to pick, something Sandra Hüller couldn’t explain to me. Well, she wasn’t a primary school teacher either, and she didn’t get hit in the head with a computer."><span>The Teachers’ Lounge</span></a></li>
+      <li><a href="https://boxd.it/sAhC" data-year="2023" data-stars="★★★½" data-value="3.5" class="card" data-review="“Many people no longer have parents or grandparents to tell them what it was like to live in a dictatorship.” Rui Tavares"><span>One Life</span></a></li>
+      <li><a href="https://boxd.it/bhF2" data-year="2017" data-stars="★★★½" data-value="3.5" data-frames="baby-driver:1" data-review="Damn, Erasmus swept me away from films, but here I am, humbly back with this one, inside an Air New Zealand plane."><img src="films/small/baby-driver.jpg" alt="" width="256" height="144" loading="lazy"><span>Baby Driver</span></a></li>
+      <li><a href="https://boxd.it/RQAq" data-year="2025" data-stars="★★★½" data-value="3.5" class="card" data-review="Seen at IndieLisboa 2026."><span>Rose of Nevada</span></a></li>
+      <li><a href="https://boxd.it/b5Dy" data-year="2022" data-stars="★★★" data-value="3" class="card" data-review="If you played the games, great references. Some scenes make no sense at all."><span>Uncharted</span></a></li>
+      <li><a href="https://boxd.it/oznm" data-year="2020" data-stars="★★★" data-value="3" class="card" data-review="It really makes you want to get into wine."><span>Uncorked</span></a></li>
+      <li><a href="https://boxd.it/nFrM" data-year="2019" data-stars="★★★" data-value="3" class="card" data-review="Everybody cried except me. Meh."><span>Miracle in Cell No. 7</span></a></li>
+      <li><a href="https://boxd.it/ifpg" data-year="2022" data-stars="★★★" data-value="3" class="card" data-review="Nice."><span>Death on the Nile</span></a></li>
+      <li><a href="https://boxd.it/ipkq" data-year="2022" data-stars="★★★" data-value="3" class="card" data-review="A lot of dead time and an annoying mum, but the ending was worth it."><span>Turning Red</span></a></li>
+      <li><a href="https://boxd.it/1WZM" data-year="2010" data-stars="★★★" data-value="3" data-frames="iron-man-2:1" data-review="Enjoying these Marvel games. I really didn’t want to get addicted, I have exams to pass. Using Captain America’s shield to level a machine is quite a concept."><img src="films/small/iron-man-2.jpg" alt="" width="256" height="144" loading="lazy"><span>Iron Man 2</span></a></li>
+      <li><a href="https://boxd.it/aaie" data-year="2022" data-stars="★★★" data-value="3" class="card" data-review="Worth it for the characters, who are all hilarious, inside and out. In the end it leaves you wanting a bit more, but visiting some “old friends” makes up for it."><span>Puss in Boots: The Last Wish</span></a></li>
+      <li><a href="https://boxd.it/7IPg" data-year="2018" data-stars="★★★" data-value="3" class="card" data-review="After exams, take this: Jack-Jack on fire and Frozone always in a turtleneck."><span>Incredibles 2</span></a></li>
+      <li><a href="https://boxd.it/11sQ0" data-year="2023" data-stars="★★★" data-value="3" class="card" data-review="Portugal needs more cinematographers like Leonor Teles."><span>Bad Living</span></a></li>
+      <li><a href="https://boxd.it/dYmm" data-year="2017" data-stars="★★★" data-value="3" data-frames="call-me-by-your-name:1" data-review="I was never much into romances. However good the dialogue and the silences are, I didn’t like how it was told."><img src="films/small/call-me-by-your-name.jpg" alt="" width="256" height="144" loading="lazy"><span>Call Me by Your Name</span></a></li>
+      <li><a href="https://boxd.it/29Na" data-year="1979" data-stars="★★★" data-value="3" data-frames="manhattan:1" data-review="“I prefer not to speak. If I speak, I am in big trouble.”//José Mourinho refuses to comment on Manhattan (1979)."><img src="films/small/manhattan.jpg" alt="" width="256" height="144" loading="lazy"><span>Manhattan</span></a></li>
+      <li><a href="https://boxd.it/ObUo" data-year="2024" data-stars="★★★" data-value="3" class="card" data-review="Top cinematography, but that’s it."><span>Hanami</span></a></li>
+      <li><a href="https://boxd.it/qV1G" data-year="2022" data-stars="★★½" data-value="2.5" class="card" data-review="Cool, but a bit confusing, and trying to reinvent the wheel. I’ve seen better from Pixar."><span>Lightyear</span></a></li>
+      <li><a href="https://boxd.it/ipjC" data-year="2021" data-stars="★★½" data-value="2.5" class="card" data-review="The bad guy was a posh kid and the priest looked just like Don Bosco."><span>Luca</span></a></li>
+      <li><a href="https://boxd.it/i4a" data-year="2011" data-stars="★★½" data-value="2.5" class="card" data-review="“Where I come from, people measure life in coke spoons.”"><span>Midnight in Paris</span></a></li>
+      <li><a href="https://boxd.it/13E0" data-year="2010" data-stars="★★½" data-value="2.5" class="card" data-review="It gets better over that hour and a bit, but not enough."><span>Exit Through the Gift Shop</span></a></li>
+      <li><a href="https://boxd.it/i8C8" data-year="2023" data-stars="★★½" data-value="2.5" class="card" data-review="Worth it for the soundtrack. The rest is really, really, really for under-8s."><span>The Super Mario Bros. Movie</span></a></li>
+      <li><a href="https://boxd.it/tCQm" data-year="2023" data-stars="★★½" data-value="2.5" data-frames="wonka:5" data-review="Going from an oligopoly to a Wanka monopoly isn’t an improvement, and neither is going from Charlie and the Chocolate Factory to this little musical. All a bit weak, except Abigail the giraffe."><img src="films/small/wonka.jpg" alt="" width="256" height="144" loading="lazy"><span>Wonka</span></a></li>
+      <li><a href="https://boxd.it/s3ds" data-year="2023" data-stars="★★½" data-value="2.5" data-frames="asteroid-city:1" data-review="We can admit that the Wes Anderson style is fun for the first two films. After that, only in the TikTok edition."><img src="films/small/asteroid-city.jpg" alt="" width="256" height="144" loading="lazy"><span>Asteroid City</span></a></li>
+      <li><a href="https://boxd.it/EzA8" data-year="2023" data-stars="★★½" data-value="2.5" class="card" data-review="Fine, it sells, and it sells well."><span>Anyone But You</span></a></li>
+      <li><a href="https://boxd.it/IpV4" data-year="2023" data-stars="★★½" data-value="2.5" class="card" data-review="It had everything to be brilliant, but the choice of images puts in doubt a lot of things it shouldn’t."><span>American Symphony</span></a></li>
+      <li><a href="https://boxd.it/zXDg" data-year="2022" data-stars="★★½" data-value="2.5" data-frames="return-to-seoul:6" data-review="I fell asleep."><img src="films/small/return-to-seoul.jpg" alt="" width="256" height="144" loading="lazy"><span>Return to Seoul</span></a></li>
+      <li><a href="https://boxd.it/GZlW" data-year="2025" data-stars="★★½" data-value="2.5" data-frames="materialists:5" data-review="I don’t like films that leave everything halfway. They don’t start anything and they don’t finish anything. Everything still to decide, everything still to do.//It hurts, because I love Celine Song for making one of my favourite films, and it’s very hard to see something that doesn’t go beyond good shots."><img src="films/small/materialists.jpg" alt="" width="256" height="144" loading="lazy"><span>Materialists</span></a></li>
+      <li><a href="https://boxd.it/29Fg" data-year="1990" data-stars="★★" data-value="2" class="card" data-review="I’ve seen it so many times at Christmas that if I watch it once more, I’ll drop it to half a star."><span>Home Alone</span></a></li>
+      <li><a href="https://boxd.it/9ALu" data-year="2019" data-stars="★★" data-value="2" data-frames="toy-story-4:5" data-review="HOW IS THE MAIN MESSAGE OF THESE FILMS COMPLETELY IGNORED IN THE LAST ONE!!!"><img src="films/small/toy-story-4.jpg" alt="" width="256" height="144" loading="lazy"><span>Toy Story 4</span></a></li>
+      <li><a href="https://boxd.it/hHpQ" data-year="2018" data-stars="★★" data-value="2" class="card" data-review="Lizzy isn’t as cool as they made her seem. I watched it on a rainy day in Guinea."><span>Instant Family</span></a></li>
+      <li><a href="https://boxd.it/2a4q" data-year="1979" data-stars="★½" data-value="1.5" data-frames="life-of-brian:1" data-review="Watching this in a religion class earned it one more star. Nice."><img src="films/small/life-of-brian.jpg" alt="" width="256" height="144" loading="lazy"><span>Life of Brian</span></a></li>
+      <li><a href="https://boxd.it/NSLi" data-year="2025" data-stars="★½" data-value="1.5" class="card" data-review="What misery. Never trust the Netflix top list."><span>My Oxford Year</span></a></li>
+      <li><a href="https://boxd.it/neO" data-year="2012" data-stars="★" data-value="1" class="card" data-review="Basic, crude, unrealistic. One star because filming it like a home video was cool."><span>Project X</span></a></li>
+      <li><a href="https://boxd.it/3MR7EJ" data-year="2022" data-stars="" data-value="0" class="card" data-review="It makes the production more captivating."><span>Guillermo del Toro’s Pinocchio: Handcarved Cinema</span></a></li>
+      <li><a href="https://boxd.it/4ncWvT" data-year="1989" data-stars="" data-value="0" class="card" data-review="I was forced to watch it at McDonald’s."><span>Isle of Flowers</span></a></li>
+      <li><a href="https://boxd.it/5oIOgn" data-year="2023" data-stars="" data-value="0" class="card" data-review="Mum, when I grow up I want to be like Geirinhas."><span>Vai Correr Tudo Bem</span></a></li>
+      <li><a href="https://boxd.it/5G6LYd" data-year="2023" data-stars="" data-value="0" class="card" data-review="The courage of Mstyslav Chernov and his team, reporting war crime after war crime, is impressive and worthy of the Oscar. One day there will be many films and books about this war, and none of them will be able to say what this documentary said. A masterpiece of journalism.//Слава Україні!"><span>20 Days in Mariupol</span></a></li>
+      <li><a href="https://boxd.it/5GwFZ7" data-year="2023" data-stars="" data-value="0" class="card" data-review="Justice."><span>The Barber of Little Rock</span></a></li>
+      <li><a href="https://boxd.it/6LyIbV" data-year="2022" data-stars="" data-value="0" class="card" data-review="A hoarse voice, full of strength, that feels close."><span>Miúcha, The Voice of Bossa Nova</span></a></li>
+      <li><a href="https://boxd.it/gxDEWR" data-year="2024" data-stars="" data-value="0" class="card" data-review="★★★★★"><span>After the End</span></a></li>
     </ul>
 
-    <h2 class="stars" aria-label="Four and a half">★★★★½</h2>
-    <ul class="wall s45">
-      <li><a href="https://boxd.it/4KHC" data-year="2015" data-stars="★★★★½" data-review="It made me think. Well done, Pixar.">Inside Out</a></li>
-      <li><a href="https://boxd.it/oyws" data-year="2021" data-stars="★★★★½" data-review="Problems of a generation with no memories of the past. At least until things go wrong.">The Worst Person in the World</a></li>
-      <li><a href="https://boxd.it/cjr4" data-year="2022" data-stars="★★★★½" data-review="Completely incredible.">Top Gun: Maverick</a></li>
-      <li><a href="https://boxd.it/2ahY" data-year="1997" data-stars="★★★★½" data-review="Matt Damon and Robin Williams have a hell of a chemistry. The dialogue had everything it needed to be a cliché, and it wasn’t. I’ll probably watch it again and rate it better.">Good Will Hunting</a></li>
-      <li><a href="https://boxd.it/ugoM" data-year="2022" data-stars="★★★★½" data-review="I watched it the day after it won a Golden Globe. I see why. What a film.">The Fabelmans</a></li>
-      <li><a href="https://boxd.it/hErk" data-year="2018" data-stars="★★★★½" data-review="A Steinway grand, a bottle of Cutty Sark, a driver like Tony, and I’m ready to give this film five stars.//A good portrait of a backward society, with good touches of humour. It’s nice to see how the characters balance each other: a privileged man with no culture and a segregated wise one.">Green Book</a></li>
-      <li><a href="https://boxd.it/H08" data-year="2022" data-stars="★★★★½" data-review="Oh, this film in IMAX… Jesus.">All Quiet on the Western Front</a></li>
-      <li><a href="https://boxd.it/jpmy" data-year="2019" data-stars="★★★★½" data-review="I can’t explain it.">Waves</a></li>
-      <li><a href="https://boxd.it/780m" data-year="2014" data-stars="★★★★½" data-review="Impressive how the film keeps evolving. When the same scene gets a different meaning, I always smile at the screen.//HOW WAS JAKE GYLLENHAAL NOT EVEN NOMINATED for the Oscars!!!">Nightcrawler</a></li>
-      <li><a href="https://boxd.it/y4qa" data-year="2022" data-stars="★★★★½" data-review="Having different personalities and ways of seeing the world can cost a lot. A great look at relationships at every level, right up to the key moment. Silences that make you think.">Close</a></li>
-      <li><a href="https://boxd.it/acjI" data-year="2017" data-stars="★★★★½" data-review="The only musical I can stand and whose songs I sing, making the mistake of looking like an overexcited teenager.">The Greatest Showman</a></li>
-      <li><a href="https://boxd.it/q2VY" data-year="2020" data-stars="★★★★½" data-review="What bothers me about this mini-series isn’t that it’s so real. It’s real enough that, in every scene that could go well, I know from the start it won’t.//Communicate, please.">Normal People</a></li>
-      <li><a href="https://boxd.it/27ww" data-year="2007" data-stars="★★★★½" data-review="I confirm.">Ratatouille</a></li>
-      <li><a href="https://boxd.it/4VZ8" data-year="2014" data-stars="★★★★½" data-review="We have to respect the classics.">Interstellar</a></li>
-      <li><a href="https://boxd.it/BPEO" data-year="2024" data-stars="★★★★½" data-review="This isn’t a work of art, it’s a reminder.">I’m Still Here</a></li>
-    </ul>
-
-    <h2 class="stars" aria-label="Four">★★★★</h2>
-    <ul class="wall s4">
-      <li><a href="https://boxd.it/2BiY" data-year="2011" data-stars="★★★★" data-review="A good film, and one that makes you think about whether you can have a terrible life and still be generous.">Detachment</a></li>
-      <li><a href="https://boxd.it/dX0" data-year="2010" data-stars="★★★★" data-review="Speaking in critical moments isn’t easy. With a speech problem, which goes far beyond speech, it’s even harder. A beautiful look at someone who knows how to help. And good for those who accept being helped.">The King’s Speech</a></li>
-      <li><a href="https://boxd.it/2a9q" data-year="1999" data-stars="★★★★" data-review="I need 15 days to understand everything.//I’m editing this three days later. OK, I really liked it.">Fight Club</a></li>
-      <li><a href="https://boxd.it/v2uy" data-year="2021" data-stars="★★★★" data-review="A mess that keeps him organised. That, and the whole production. My God.">Bo Burnham: Inside</a></li>
-      <li><a href="https://boxd.it/m99E" data-year="2021" data-stars="★★★★" data-review="The soundtrack is completely brutal.">The Power of the Dog</a></li>
-      <li><a href="https://boxd.it/kPRu" data-year="2021" data-stars="★★★★" data-review="Quiero una familia Madrigal.">Encanto</a></li>
-      <li><a href="https://boxd.it/u5li" data-year="2022" data-stars="★★★★" data-review="The conversation made me forget it’s all in black and white.">Stutz</a></li>
-      <li><a href="https://boxd.it/Arx8" data-year="2022" data-stars="★★★★" data-review="I feel João Gonzalez is the national team, but playing well. So proud.//Second time: PORTUGAL PORTUGAL PORTUGAL">Ice Merchants</a></li>
-      <li><a href="https://boxd.it/kgww" data-year="2021" data-stars="★★★★" data-review="The scenes with the baby make it even stranger. Don’t be in a hurry to have children, please.">The Lost Daughter</a></li>
-      <li><a href="https://boxd.it/dGNE" data-year="2017" data-stars="★★★★" data-review="It would make a great series, but we already have Sex Education for that. The ending made me think more than I expected, honestly.">Lady Bird</a></li>
-      <li><a href="https://boxd.it/kIky" data-year="2019" data-stars="★★★★" data-review="I was expecting something that would hit me harder, for personal reasons. Even so, a nice one.">The Farewell</a></li>
-      <li><a href="https://boxd.it/tw4c" data-year="2022" data-stars="★★★★" data-review="“…because I knew that the author was just trying to save us from his own sad story, just for a little while.”">The Whale</a></li>
-      <li><a href="https://boxd.it/d6bE" data-year="2016" data-stars="★★★★" data-review="“I don’t apologise for my privilege. But I don’t find excuses for it either.” João Marecos">Moonlight</a></li>
-      <li><a href="https://boxd.it/C53O" data-year="2022" data-stars="★★★★" data-review="What a punch of reality.">Great Yarmouth: Provisional Figures</a></li>
-      <li><a href="https://boxd.it/wUow" data-year="2023" data-stars="★★★★" data-review="Released three or four months later, Cillian Murphy would have walked to the Oscar.">Oppenheimer</a></li>
-      <li><a href="https://boxd.it/4O24" data-year="2013" data-stars="★★★★" data-review="“There will be a piece of you in me always, and I’m grateful for that.”">Her</a></li>
-      <li><a href="https://boxd.it/glS" data-year="2011" data-stars="★★★★" data-review="Trust the process.">Moneyball</a></li>
-      <li><a href="https://boxd.it/azpY" data-year="2018" data-stars="★★★★" data-review="Film paused.//“That person who helps others simply because it should or must be done… is indeed, without a doubt, a real superhero.” Stan Lee">Spider-Man: Into the Spider-Verse</a></li>
-      <li><a href="https://boxd.it/ATh8" data-year="2023" data-stars="★★★★" data-review="We’re not used to films with this rhythm.">Perfect Days</a></li>
-      <li><a href="https://boxd.it/zmrM" data-year="2023" data-stars="★★★★" data-review="European and white. What damn luck.">Io Capitano</a></li>
-      <li><a href="https://boxd.it/gHp0" data-year="2023" data-stars="★★★★" data-review="Congratulations, Scorsese.">Killers of the Flower Moon</a></li>
-      <li><a href="https://boxd.it/2b4m" data-year="2001" data-stars="★★★★" data-pics="spirited-away" data-review="After reading 200 articles on Japanese mythology, I think I still need 200 more to get there. Even so, we can agree that this Miyazaki and his Studio Ghibli make magic.//PS: please do one of those screenings with a live orchestra for this. It will be worth it.">Spirited Away</a></li>
-      <li><a href="https://boxd.it/gJsA" data-year="2023" data-stars="★★★★" data-review="You don’t like a film like this. You can say it’s a brutal way of showing one of the worst atrocities in human history, but like it, no.//The last scene is, for me, the best of all.">The Zone of Interest</a></li>
-      <li><a href="https://boxd.it/eCuA" data-year="2017" data-stars="★★★★" data-review="“I thought you hated architecture.”//“I do. But I’m interested in what moves you.”">Columbus</a></li>
-      <li><a href="https://boxd.it/2aVE" data-year="1971" data-stars="★★★★" data-review="I saw it at a film festival with a friend. The idea that it was once a banned film gives it another magic, even if I don’t think it’s spectacular. Freedom is really very good, and living without it would be a pain.//Against extremism always, for freedom always.">A Clockwork Orange</a></li>
-      <li><a href="https://boxd.it/AO8q" data-year="2024" data-stars="★★★★" data-review="“The Pope had doubts about God?”//“Never about God. What he had lost faith in was the Church.”">Conclave</a></li>
-      <li><a href="https://boxd.it/FC5u" data-year="2024" data-stars="★★★★" data-review="Before I watch a film, I like to come to Letterboxd and see the stars people left. This is one of those that film lovers give 2 or 3 stars and everyone else gives 4 or 5. I was curious about why it splits people between those who go to the Nimas and those who prefer Oeiras Parque.//I hadn’t watched films for a long time, so I gave it a chance of one hour and forty-seven minutes. I like the genre, and some of my favourite films are part of it, but they don’t run parallel to my life. I could never point at one film and say “this is me”.//This one doesn’t do that either, but it makes me a bit anxious, thinking about how likely any of these situations is. It didn’t disappoint me, and it didn’t enchant me. From A24, after Past Lives or Moonlight, I expected something deeper, even if it’s deep enough to hold anyone who, like me, is a control freak and lives with these worries.">We Live in Time</a></li>
-      <li><a href="https://boxd.it/1EmM" data-year="2009" data-stars="★★★★" data-review="“What I was never sure of with you.”">(500) Days of Summer</a></li>
-    </ul>
-
-    <h2 class="stars" aria-label="Three and a half">★★★½</h2>
-    <ul class="wall s35">
-      <li><a href="https://boxd.it/h714" data-year="2021" data-stars="★★★½" data-review="The first of the Kingsman films I saw, and I liked it. It makes you want to dress up all smart.">The King’s Man</a></li>
-      <li><a href="https://boxd.it/hIgA" data-year="2019" data-stars="★★★½" data-review="Slow, but nice.">The Boy Who Harnessed the Wind</a></li>
-      <li><a href="https://boxd.it/bYJQ" data-year="2017" data-stars="★★★½" data-review="“Nothing’s more important than family.”">Coco</a></li>
-      <li><a href="https://boxd.it/3ZqO" data-year="2014" data-stars="★★★½" data-review="Ridiculous shots. I loved it.">The Grand Budapest Hotel</a></li>
-      <li><a href="https://boxd.it/28dA" data-year="2008" data-stars="★★★½" data-review="The first Marvel film I ever saw. We’re off to a good start.">Iron Man</a></li>
-      <li><a href="https://boxd.it/oCkK" data-year="2022" data-stars="★★★½" data-review="“You would lie for a lie, but you wouldn’t lie for the truth.”">Glass Onion</a></li>
-      <li><a href="https://boxd.it/2a3i" data-year="2006" data-stars="★★★½" data-review="When you try to be too many things at once, you end up being none. This film is that.">The Da Vinci Code</a></li>
-      <li><a href="https://boxd.it/kjMW" data-year="2022" data-stars="★★★½" data-review="A bit lunatic.">Guillermo del Toro’s Pinocchio</a></li>
-      <li><a href="https://boxd.it/h4cS" data-year="2019" data-stars="★★★½" data-review="I still can’t reach the mind of Arthur Fleck.">Joker</a></li>
-      <li><a href="https://boxd.it/sS1W" data-year="2023" data-stars="★★★½" data-review="Watching a film on a computer where I’m inside a computer isn’t that bad. It does get ridiculous at some point.">Missing</a></li>
-      <li><a href="https://boxd.it/iXj2" data-year="2019" data-stars="★★★½" data-review="“Each of us is more than the worst thing we’ve ever done.”">Just Mercy</a></li>
-      <li><a href="https://boxd.it/EL0G" data-year="2023" data-stars="★★★½" data-review="Good humour. “In a land of actresses, it’s the clown who gets screwed.”">Living Bad</a></li>
-      <li><a href="https://boxd.it/37pC" data-year="2012" data-stars="★★★½" data-review="Back to this one because of Coldplay. Thank you.">Life of Pi</a></li>
-      <li><a href="https://boxd.it/z4eg" data-year="2023" data-stars="★★★½" data-review="It’s hard to beat what Bong Joon-ho did to the aristocracy in Parasite. Even so, after The Banshees of Inisherin, Barry Keoghan does well.">Saltburn</a></li>
-      <li><a href="https://boxd.it/29ry" data-year="1988" data-stars="★★★½" data-review="Miyazaki, western style. Fantastic for 1988.">Who Framed Roger Rabbit</a></li>
-      <li><a href="https://boxd.it/yNyo" data-year="2023" data-stars="★★★½" data-review="Much shorter and much better than Asteroid City.">The Wonderful Story of Henry Sugar</a></li>
-      <li><a href="https://boxd.it/vBZm" data-year="2023" data-stars="★★★½" data-review="“Each one told me the truth. Each one told me their reasons. Both were right.” Fernando Pessoa">Robot Dreams</a></li>
-      <li><a href="https://boxd.it/BINY" data-year="2023" data-stars="★★★½" data-review="Anatomy of a Fall, the Disney Channel version. Even so, it shows how important it is to understand which fights we want to pick, something Sandra Hüller couldn’t explain to me. Well, she wasn’t a primary school teacher either, and she didn’t get hit in the head with a computer.">The Teachers’ Lounge</a></li>
-      <li><a href="https://boxd.it/sAhC" data-year="2023" data-stars="★★★½" data-review="“Many people no longer have parents or grandparents to tell them what it was like to live in a dictatorship.” Rui Tavares">One Life</a></li>
-      <li><a href="https://boxd.it/bhF2" data-year="2017" data-stars="★★★½" data-review="Damn, Erasmus swept me away from films, but here I am, humbly back with this one, inside an Air New Zealand plane.">Baby Driver</a></li>
-      <li><a href="https://boxd.it/RQAq" data-year="2025" data-stars="★★★½" data-review="Seen at IndieLisboa 2026.">Rose of Nevada</a></li>
-    </ul>
-
-    <h2 class="stars" aria-label="Three">★★★</h2>
-    <ul class="wall s3">
-      <li><a href="https://boxd.it/b5Dy" data-year="2022" data-stars="★★★" data-review="If you played the games, great references. Some scenes make no sense at all.">Uncharted</a></li>
-      <li><a href="https://boxd.it/oznm" data-year="2020" data-stars="★★★" data-review="It really makes you want to get into wine.">Uncorked</a></li>
-      <li><a href="https://boxd.it/nFrM" data-year="2019" data-stars="★★★" data-review="Everybody cried except me. Meh.">Miracle in Cell No. 7</a></li>
-      <li><a href="https://boxd.it/ifpg" data-year="2022" data-stars="★★★" data-review="Nice.">Death on the Nile</a></li>
-      <li><a href="https://boxd.it/ipkq" data-year="2022" data-stars="★★★" data-review="A lot of dead time and an annoying mum, but the ending was worth it.">Turning Red</a></li>
-      <li><a href="https://boxd.it/1WZM" data-year="2010" data-stars="★★★" data-review="Enjoying these Marvel games. I really didn’t want to get addicted, I have exams to pass. Using Captain America’s shield to level a machine is quite a concept.">Iron Man 2</a></li>
-      <li><a href="https://boxd.it/aaie" data-year="2022" data-stars="★★★" data-review="Worth it for the characters, who are all hilarious, inside and out. In the end it leaves you wanting a bit more, but visiting some “old friends” makes up for it.">Puss in Boots: The Last Wish</a></li>
-      <li><a href="https://boxd.it/7IPg" data-year="2018" data-stars="★★★" data-review="After exams, take this: Jack-Jack on fire and Frozone always in a turtleneck.">Incredibles 2</a></li>
-      <li><a href="https://boxd.it/11sQ0" data-year="2023" data-stars="★★★" data-review="Portugal needs more cinematographers like Leonor Teles.">Bad Living</a></li>
-      <li><a href="https://boxd.it/dYmm" data-year="2017" data-stars="★★★" data-review="I was never much into romances. However good the dialogue and the silences are, I didn’t like how it was told.">Call Me by Your Name</a></li>
-      <li><a href="https://boxd.it/29Na" data-year="1979" data-stars="★★★" data-review="“I prefer not to speak. If I speak, I am in big trouble.”//José Mourinho refuses to comment on Manhattan (1979).">Manhattan</a></li>
-      <li><a href="https://boxd.it/ObUo" data-year="2024" data-stars="★★★" data-review="Top cinematography, but that’s it.">Hanami</a></li>
-    </ul>
-
-    <h2 class="stars" aria-label="Two and a half">★★½</h2>
-    <ul class="wall s25">
-      <li><a href="https://boxd.it/qV1G" data-year="2022" data-stars="★★½" data-review="Cool, but a bit confusing, and trying to reinvent the wheel. I’ve seen better from Pixar.">Lightyear</a></li>
-      <li><a href="https://boxd.it/ipjC" data-year="2021" data-stars="★★½" data-review="The bad guy was a posh kid and the priest looked just like Don Bosco.">Luca</a></li>
-      <li><a href="https://boxd.it/i4a" data-year="2011" data-stars="★★½" data-review="“Where I come from, people measure life in coke spoons.”">Midnight in Paris</a></li>
-      <li><a href="https://boxd.it/13E0" data-year="2010" data-stars="★★½" data-review="It gets better over that hour and a bit, but not enough.">Exit Through the Gift Shop</a></li>
-      <li><a href="https://boxd.it/i8C8" data-year="2023" data-stars="★★½" data-review="Worth it for the soundtrack. The rest is really, really, really for under-8s.">The Super Mario Bros. Movie</a></li>
-      <li><a href="https://boxd.it/tCQm" data-year="2023" data-stars="★★½" data-pics="wonka" data-review="Going from an oligopoly to a Wanka monopoly isn’t an improvement, and neither is going from Charlie and the Chocolate Factory to this little musical. All a bit weak, except Abigail the giraffe.">Wonka</a></li>
-      <li><a href="https://boxd.it/s3ds" data-year="2023" data-stars="★★½" data-review="We can admit that the Wes Anderson style is fun for the first two films. After that, only in the TikTok edition.">Asteroid City</a></li>
-      <li><a href="https://boxd.it/EzA8" data-year="2023" data-stars="★★½" data-review="Fine, it sells, and it sells well.">Anyone But You</a></li>
-      <li><a href="https://boxd.it/IpV4" data-year="2023" data-stars="★★½" data-review="It had everything to be brilliant, but the choice of images puts in doubt a lot of things it shouldn’t.">American Symphony</a></li>
-      <li><a href="https://boxd.it/zXDg" data-year="2022" data-stars="★★½" data-pics="return-to-seoul" data-review="I fell asleep.">Return to Seoul</a></li>
-      <li><a href="https://boxd.it/GZlW" data-year="2025" data-stars="★★½" data-pics="materialists" data-review="I don’t like films that leave everything halfway. They don’t start anything and they don’t finish anything. Everything still to decide, everything still to do.//It hurts, because I love Celine Song for making one of my favourite films, and it’s very hard to see something that doesn’t go beyond good shots.">Materialists</a></li>
-    </ul>
-
-    <h2 class="stars" aria-label="Two">★★</h2>
-    <ul class="wall s2">
-      <li><a href="https://boxd.it/29Fg" data-year="1990" data-stars="★★" data-review="I’ve seen it so many times at Christmas that if I watch it once more, I’ll drop it to half a star.">Home Alone</a></li>
-      <li><a href="https://boxd.it/9ALu" data-year="2019" data-stars="★★" data-pics="toy-story-4" data-review="HOW IS THE MAIN MESSAGE OF THESE FILMS COMPLETELY IGNORED IN THE LAST ONE!!!">Toy Story 4</a></li>
-      <li><a href="https://boxd.it/hHpQ" data-year="2018" data-stars="★★" data-review="Lizzy isn’t as cool as they made her seem. I watched it on a rainy day in Guinea.">Instant Family</a></li>
-    </ul>
-
-    <h2 class="stars" aria-label="One and a half">★½</h2>
-    <ul class="wall s15">
-      <li><a href="https://boxd.it/2a4q" data-year="1979" data-stars="★½" data-review="Watching this in a religion class earned it one more star. Nice.">Life of Brian</a></li>
-      <li><a href="https://boxd.it/NSLi" data-year="2025" data-stars="★½" data-review="What misery. Never trust the Netflix top list.">My Oxford Year</a></li>
-    </ul>
-
-    <h2 class="stars" aria-label="One">★</h2>
-    <ul class="wall s1">
-      <li><a href="https://boxd.it/neO" data-year="2012" data-stars="★" data-review="Basic, crude, unrealistic. One star because filming it like a home video was cool.">Project X</a></li>
-    </ul>
-
-    <h2 class="stars">No stars given</h2>
-    <ul class="wall s0">
-      <li><a href="https://boxd.it/3MR7EJ" data-year="2022" data-stars="" data-review="It makes the production more captivating.">Guillermo del Toro’s Pinocchio: Handcarved Cinema</a></li>
-      <li><a href="https://boxd.it/4ncWvT" data-year="1989" data-stars="" data-review="I was forced to watch it at McDonald’s.">Isle of Flowers</a></li>
-      <li><a href="https://boxd.it/5oIOgn" data-year="2023" data-stars="" data-review="Mum, when I grow up I want to be like Geirinhas.">Vai Correr Tudo Bem</a></li>
-      <li><a href="https://boxd.it/5G6LYd" data-year="2023" data-stars="" data-review="The courage of Mstyslav Chernov and his team, reporting war crime after war crime, is impressive and worthy of the Oscar. One day there will be many films and books about this war, and none of them will be able to say what this documentary said. A masterpiece of journalism.//Слава Україні!">20 Days in Mariupol</a></li>
-      <li><a href="https://boxd.it/5GwFZ7" data-year="2023" data-stars="" data-review="Justice.">The Barber of Little Rock</a></li>
-      <li><a href="https://boxd.it/6LyIbV" data-year="2022" data-stars="" data-review="A hoarse voice, full of strength, that feels close.">Miúcha, The Voice of Bossa Nova</a></li>
-      <li><a href="https://boxd.it/gxDEWR" data-year="2024" data-stars="" data-review="★★★★★">After the End</a></li>
-    </ul>
+    <h2>Last one I watched</h2>
+    <p><a href="https://boxd.it/xG0M">Wild Horse Nine</a>, November 2026 <span role="img" aria-label="4 out of 5 stars" class="given">★★★★</span></p>
 
     <h2>Five stars, not a word written</h2>
     <p><a href="https://boxd.it/GwcG">Sentimental Value</a>, <a href="https://boxd.it/2a2a">City of God</a>, <a href="https://boxd.it/2aSg">Dead Poets Society</a>, <a href="https://boxd.it/17ue">The Social Network</a>, <a href="https://boxd.it/29qA">Toy Story</a> and <a href="https://boxd.it/7bQA">Whiplash</a>.</p>
-    <p class="source">The images that pop up belong to the films’ studios. I found them on <a href="https://film-grab.com/">FILMGRAB</a>.</p>
+    <p class="source">The frames belong to the films’ studios. I found them on <a href="https://film-grab.com/">FILMGRAB</a>. A black card means I couldn’t find one.</p>
 
     <h2>Say hello</h2>
     <p>Write to me at <a href="mailto:joaoalvarezmatos@gmail.com">joaoalvarezmatos@gmail.com</a>, in Portuguese or English, or find me on <a href="https://www.linkedin.com/in/jo%C3%A3oalvarezmatos/">LinkedIn</a>, <a href="https://x.com/jvamatos">X</a>, <a href="https://www.instagram.com/jvamatos/">Instagram</a> and <a href="https://letterboxd.com/reiquina/">Letterboxd</a>.</p>
   </main>
-  <script src="pop.js?v=3"></script>
-  <script src="reviews.js?v=1"></script>
+  <script src="cinema.js?v=1"></script>
 </body>
 </html>

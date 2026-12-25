@@ -222,64 +222,169 @@ figcaption { margin-top: 0.375rem; color: var(--quiet); font-size: 0.875rem; }
   .viewer-strip img { height: 3.25rem; }
 }
 
-/* Film images that pop up while the films page scrolls (pop.js). */
-.pops { position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; }
-
-.pops img { position: absolute; height: auto; animation: pop 1.2s both; }
-
-@keyframes pop {
-  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--turn)) scale(0.6); }
-  14%, 80% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--turn)) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--turn)) scale(1.06); }
+/* The films page is a small cinema: lights off, one screen, a contact sheet. */
+.dark {
+  --bg: #0f0f10;
+  --text: #e9e7e2;
+  --quiet: #9c9a95;
+  --accent: #ffe08a;
 }
 
-/* The wall of film titles: more stars, bigger title. */
-.films .stars { margin: 2.5rem 0 0.5rem; color: var(--accent); letter-spacing: 0.05em; }
+.dark a { text-decoration-color: #6d6548; }
 
-.wall { line-height: 1.25; }
+.cinema { width: min(62rem, 100vw - 3rem); margin: 2.5rem 0 0 50%; transform: translateX(-50%); }
 
-.wall li { display: inline; margin: 0; }
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000000;
+  box-shadow: 0 0 6rem rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
 
-.wall li:not(:last-child)::after { content: "\00a0/ "; color: #bbbbbb; font-weight: 400; }
+.frame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; animation: fade 0.5s; }
 
-.films .wall a { font-weight: 700; text-decoration: none; }
+.frame:not([src]) { display: none; }
 
-.films .wall a:hover, .films .wall [aria-current] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 0.08em; }
+.titlecard {
+  position: absolute;
+  top: 0;
+  right: 10%;
+  bottom: 24%;
+  left: 10%;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  color: #f4f1ea;
+  font: italic clamp(1.375rem, 4.4vw, 2.75rem)/1.25 Georgia, "Times New Roman", serif;
+  text-align: center;
+  text-wrap: balance;
+}
 
-.films .wall .read:not([aria-current]):not(:hover) { color: #8a8a8a; }
+.titlecard:empty { display: none; }
 
-.s5 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -0.02em; line-height: 1.1; }
-.s45 { font-size: clamp(1.625rem, 4.6vw, 2.375rem); letter-spacing: -0.015em; line-height: 1.15; }
-.s4 { font-size: clamp(1.375rem, 3.6vw, 1.75rem); letter-spacing: -0.01em; }
-.s35 { font-size: 1.25rem; }
-.s3 { font-size: 1.0625rem; line-height: 1.5; }
-.s25, .s2, .s15, .s1, .s0 { font-size: 0.875rem; line-height: 1.7; }
+.subtitle {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  left: 6%;
+  margin: 0;
+  color: #ffe873;
+  font-size: clamp(0.9375rem, 2.7vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow: 0 0 0.15em #000000, 0 0 0.15em #000000, 0 0.06em 0.3em #000000;
+  text-wrap: balance;
+}
 
-.surprise { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-decoration-color: #bccdd8; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
+@keyframes fade { from { opacity: 0; } }
 
-/* The review that opens at the bottom of the screen. */
-.review { position: fixed; right: 0; bottom: 0; left: 0; z-index: 2; max-height: 70vh; overflow-y: auto; border-top: 1px solid #dddddd; background: var(--bg); box-shadow: 0 -0.5rem 2rem rgba(0, 0, 0, 0.12); }
+.booth { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem; margin-top: 0.875rem; }
 
-.review[hidden] { display: none; }
+.booth p { margin: 0; }
 
-.review > div { max-width: 52.375rem; margin: 0 auto; padding: 1.25rem 1.5rem 1.5rem; }
+.now .year { color: var(--quiet); }
 
-.review-title { margin: 0 0 0.5rem; color: var(--quiet); }
+.given { color: var(--accent); white-space: nowrap; }
 
-.review-title b { color: var(--text); }
+.controls { display: flex; gap: 0.25rem; margin-left: auto; }
 
-.review-title span { color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; }
+.controls button, .filters button {
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font: inherit;
+  cursor: pointer;
+}
 
-.review-text p { font-size: 1.25rem; line-height: 1.5; margin-bottom: 0.75rem; }
+.controls button:hover, .filters button:hover, .filters [aria-pressed="true"] { color: var(--accent); }
 
-.review-text.long p { font-size: 1rem; line-height: 1.7; }
+.controls [data-do="play"] { min-width: 4.5rem; }
 
-.review nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1rem; }
+.controls button:last-child { margin-right: -0.75rem; }
 
-.review button { padding: 0.375rem 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
+.dark :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.review [data-do="close"] { margin-left: auto; }
+.cinema details { max-width: 44rem; color: var(--quiet); }
 
-.review nav a { padding: 0.375rem 0; }
+.cinema summary { width: max-content; cursor: pointer; }
 
-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.script { padding-top: 0.75rem; color: var(--text); }
+
+.filters { display: flex; flex-wrap: wrap; width: min(62rem, 100vw - 3rem); margin: 3rem 0 0.5rem 50%; transform: translateX(-50%); }
+
+.filters button:first-child { padding-left: 0; }
+
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(6.5rem, 22%), 1fr));
+  gap: 0.375rem;
+  width: min(62rem, 100vw - 3rem);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.contact li { display: block; min-width: 0; margin: 0; }
+
+.contact li[hidden] { display: none; }
+
+.films .contact a {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000000;
+  color: #f4f1ea;
+  text-decoration: none;
+}
+
+.contact img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) brightness(0.85); transition: filter 0.2s; }
+
+.contact a:hover img, .contact a:focus-visible img, .contact [aria-current] img { filter: none; }
+
+.contact .card { box-shadow: inset 0 0 0 1px #2b2b2d; }
+
+.contact .card:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+
+.contact a span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-content: center;
+  padding: 0.25rem;
+  background: rgba(0, 0, 0, 0.72);
+  color: inherit;
+  font: italic 0.6875rem/1.2 Georgia, "Times New Roman", serif;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.contact .card span { background: none; opacity: 1; }
+
+.contact a:hover span, .contact a:focus-visible span { opacity: 1; }
+
+.contact [aria-current], .contact .lit { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+@media (max-width: 40rem) {
+  .cinema { width: 100vw; }
+  .booth, .cinema details { padding: 0 1.5rem; }
+  .controls { margin-left: -0.75rem; }
+  .filters button { padding: 0 0.5rem; }
+  .contact { gap: 0.25rem; }
+  .contact a span { font-size: 0.5625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame { animation: none; }
+}
