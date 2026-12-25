@@ -121,7 +121,7 @@ figure { margin: 0; }
 
 .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
 
-.row figure { flex: var(--r) 1 40%; min-width: 0; }
+.row figure { flex: calc(var(--r) * 10) 1 40%; min-width: 0; }
 
 .row .wide { flex-basis: 100%; order: -1; }
 
