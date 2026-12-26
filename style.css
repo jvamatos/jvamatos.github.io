@@ -693,6 +693,10 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
 
 .here details { margin-top: 0; }
 
+@media (max-width: 39.99rem) {
+  .here details { margin-top: 0.75rem; }
+}
+
 .back { margin: 2.5rem 0 0; }
 
 .ways { display: flex; justify-content: space-between; margin-top: 2rem; }
