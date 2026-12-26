@@ -503,7 +503,7 @@ body:has(.desk) { overflow-x: clip; }
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; animation-timing-function: ease; }
 
-/* The videos on the about page: the words open one at the side. */
+/* The videos on the about page: the words open them at the sides. */
 .clip button {
   padding: 0;
   border: 0;
@@ -531,20 +531,21 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
 
 @media (min-width: 70rem) {
   .clip video { position: absolute; top: 50%; width: min(18rem, 50vw - 27.5rem); height: auto; aspect-ratio: 4 / 5; object-fit: cover; transform: translateY(calc(-50% + 1.5rem)); }
-  .clip.left video { right: calc(100% + 1.75rem); }
-  .clip.right video { left: calc(100% + 1.75rem); }
-  .clip.left.on video { transform: translateY(-50%) rotate(-2.5deg); }
-  .clip.right.on video { transform: translateY(-50%) rotate(2deg); }
+  .clip video.left { right: calc(100% + 1.75rem); }
+  .clip video.right { left: calc(100% + 1.75rem); }
+  .clip.on video.left { transform: translateY(-50%) rotate(-2.5deg); }
+  .clip.on video.right { transform: translateY(-50%) rotate(2deg); }
 }
 
-/* No room at the sides: the video comes under the text. */
+/* No room at the sides: the videos come under the text. */
 @media (max-width: 69.99rem) {
-  .clip video { display: none; width: min(100%, 16rem); height: auto; aspect-ratio: 4 / 5; margin-top: 1rem; object-fit: cover; }
-  .clip.on video { display: block; animation: fade 0.45s; }
+  .reel { display: none; gap: 0.75rem; margin-top: 1rem; }
+  .on .reel { display: flex; animation: fade 0.45s; }
+  .clip video { flex: 0 1 16rem; min-width: 0; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clip video, .clip.on video, main:has(> .clip) > * { transition: none; animation: none; }
+  .reel, .clip video, .clip.on video, main:has(> .clip) > * { transition: none; animation: none; }
 }
 
 /* A small line that says the names can be opened. */

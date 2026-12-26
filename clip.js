@@ -1,9 +1,8 @@
-// The words open a video at the side. On a phone, tap the words; tap anywhere to close it.
+// The words open one or two videos at the sides. On a phone, tap the words; tap anywhere to close it.
 document.querySelectorAll('.clip').forEach(function (text) {
   var words = text.querySelector('[data-opens]');
-  var video = text.querySelector('video');
+  var videos = text.querySelectorAll('video');
   var wait, stop, pointer = '';
-
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   function isOpen() { return text.classList.contains('on'); }
@@ -12,9 +11,9 @@ document.querySelectorAll('.clip').forEach(function (text) {
     if (open === isOpen()) { return; }
     clearTimeout(stop);
     if (open) {
-      if (!calm.matches) { video.play().catch(function () {}); }
+      if (!calm.matches) { videos.forEach(function (v) { v.play().catch(function () {}); }); }
     } else {
-      stop = setTimeout(function () { video.pause(); video.currentTime = 0; }, 500);
+      stop = setTimeout(function () { videos.forEach(function (v) { v.pause(); v.currentTime = 0; }); }, 500);
     }
     text.classList.toggle('on', open);
     if (words.tagName === 'BUTTON') { words.setAttribute('aria-expanded', open); }
@@ -43,6 +42,6 @@ document.querySelectorAll('.clip').forEach(function (text) {
 
   // With a mouse, have the video ready before it is needed.
   if (matchMedia('(hover: hover)').matches) {
-    addEventListener('load', function () { video.preload = 'auto'; });
+    addEventListener('load', function () { videos.forEach(function (v) { v.preload = 'auto'; }); });
   }
 });
