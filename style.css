@@ -517,6 +517,8 @@ body:has(.desk) { overflow-x: clip; }
   cursor: pointer;
 }
 
+.clip button[data-opens] { margin-bottom: -0.25em; line-height: 1.2; }
+
 .clip button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .clip { position: relative; }
@@ -556,6 +558,32 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
 @media (hover: none) {
   .by-mouse { display: none; }
   .by-touch { display: inline; }
+}
+
+/* The names that open something are underlined by hand. Passing over one draws the line again, darker. */
+.clip [data-opens], .place [data-place] {
+  --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232a6185' stroke-opacity='1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232a6185' stroke-opacity='0.45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  padding-bottom: 0.25em;
+  background: var(--pen) 0 100% / 0 0.45em no-repeat, var(--pencil) 0 100% / 100% 0.45em no-repeat;
+  text-decoration: none;
+  transition: background-size 0.45s ease-out;
+}
+
+.clip ~ .clip [data-opens], .place:nth-child(3n + 2) [data-place] {
+  --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 4.4C20 6.8 33 6.2 50 4.6S80 2.6 99 5.6' fill='none' stroke='%232a6185' stroke-opacity='1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 4.4C20 6.8 33 6.2 50 4.6S80 2.6 99 5.6' fill='none' stroke='%232a6185' stroke-opacity='0.45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.place:nth-child(3n) [data-place] {
+  --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 3.4C22 3 60 3.2 98 4.2C74 4.8 48 5.6 30 7.8' fill='none' stroke='%232a6185' stroke-opacity='1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 3.4C22 3 60 3.2 98 4.2C74 4.8 48 5.6 30 7.8' fill='none' stroke='%232a6185' stroke-opacity='0.45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+:is(.clip [data-opens], .place [data-place]):is(:hover, :focus-visible), .clip.on [data-opens] { background-size: 100% 0.45em, 100% 0.45em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .clip [data-opens], .place [data-place] { transition: none; }
 }
 
 /* The names on the about page: what each place is, with photos at the sides. */
