@@ -785,3 +785,10 @@ body:not(.in-place) :is(.back, .ways) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .signature path { animation: none; }
 }
+
+/* The note at the end of About me, in smaller letters. */
+.note { font-size: 0.8125rem; line-height: 1.6; color: var(--quiet); }
+
+.note h2 { font-size: inherit; }
+
+.note p { margin-bottom: 0.625rem; }
