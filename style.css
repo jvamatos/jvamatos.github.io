@@ -621,8 +621,21 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
   .hi.now img { animation: none; }
 }
 
+.hi button { margin-bottom: -0.25em; padding: 0; border: 0; color: inherit; font: inherit; line-height: 1.2; cursor: pointer; }
+
+.hi button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* What "João" means takes the place of the first lines. */
+.intro { display: grid; }
+
+.intro > * { grid-area: 1 / 1; transition: opacity 0.3s ease, visibility 0s; }
+
+#joao, .open + .intro > div { opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s 0.2s; }
+
+.open + .intro > #joao { opacity: 1; visibility: visible; transition: opacity 0.3s ease 0.1s; }
+
 /* The names that open something are underlined by hand. Passing over one draws the line again, darker. */
-.clip [data-opens], .place [data-place] {
+.clip [data-opens], .place [data-place], .hi button {
   --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232a6185' stroke-opacity='1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232a6185' stroke-opacity='0.45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   padding-bottom: 0.25em;
@@ -641,10 +654,10 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
   --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 3.4C22 3 60 3.2 98 4.2C74 4.8 48 5.6 30 7.8' fill='none' stroke='%232a6185' stroke-opacity='0.45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
-:is(.clip [data-opens], .place [data-place]):is(:hover, :focus-visible), .clip.on [data-opens] { background-size: 100% 0.45em, 100% 0.45em; }
+.hi.open button, :is(.clip [data-opens], .place [data-place], .hi button):is(:hover, :focus-visible), .clip.on [data-opens] { background-size: 100% 0.45em, 100% 0.45em; }
 
 @media (prefers-reduced-motion: reduce) {
-  .clip [data-opens], .place [data-place] { transition: none; }
+  .clip [data-opens], .place [data-place], .hi button { transition: none; }
 }
 
 /* The names on the about page: what each place is, with photos at the sides. */
