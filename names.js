@@ -23,7 +23,9 @@ document.querySelectorAll('.places a[data-place]').forEach(function (name) {
     film(now);
     if (t + 1 < n || (n > 2 && !calm.matches)) {
       if (calm.matches && t) { return; }
-      turn = setTimeout(next, t ? 1500 : 700, t + 1);
+      // A video stays until it has played to the end.
+      var stay = now.duration && !calm.matches ? Math.max(1500, now.duration * 1000 - 1500) : t ? 1500 : 700;
+      turn = setTimeout(next, stay, t + 1);
     }
   }
 
