@@ -580,12 +580,26 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
   .by-touch { display: inline; }
 }
 
-/* A face that says hi, very fast. */
+/* Faces that say hi, very fast: one next to the words, then five at the sides of the screen. */
 .hi span { position: relative; }
 
 .hi img { position: absolute; top: 50%; left: calc(100% + 1rem); z-index: 2; width: 9rem; max-width: none; height: auto; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-50%) rotate(4deg); }
 
 .hi.now img { animation: hi 0.45s linear; }
+
+.hi .side { position: fixed; top: 26vh; left: 1.5rem; width: 10rem; }
+
+.hi .side:nth-child(odd) { right: 1.5rem; left: auto; }
+
+.hi .side:nth-child(2) { animation-delay: 0.15s; }
+
+.hi .side:nth-child(3) { top: 34vh; animation-delay: 0.27s; }
+
+.hi .side:nth-child(4) { top: 52vh; left: 2.5rem; animation-delay: 0.39s; }
+
+.hi .side:nth-child(5) { top: 62vh; right: 2.5rem; animation-delay: 0.51s; }
+
+.hi .side:nth-child(6) { top: 80vh; animation-delay: 0.63s; }
 
 @keyframes hi {
   0% { opacity: 0; visibility: visible; transform: translateY(-40%) rotate(-6deg) scale(0.7); }
@@ -595,6 +609,12 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
 
 @media (max-width: 40rem) {
   .hi img { left: calc(100% + 0.5rem); width: 6.5rem; }
+  .hi .side { width: 6.5rem; }
+  .hi .side:nth-child(2) { top: 50vh; }
+  .hi .side:nth-child(3) { top: 54vh; }
+  .hi .side:nth-child(4) { top: 71vh; }
+  .hi .side:nth-child(5) { top: 76vh; }
+  .hi .side:nth-child(6) { top: 89vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
