@@ -579,6 +579,16 @@ body:has(.desk) { overflow-x: clip; }
   .clip video { transform: none; }
 }
 
+/* A small line that says the names can be opened. */
+.hint { margin-bottom: 0.75rem; color: var(--quiet); font-size: 0.875rem; }
+
+.by-touch { display: none; }
+
+@media (hover: none) {
+  .by-mouse { display: none; }
+  .by-touch { display: inline; }
+}
+
 /* The names on the about page: what each place is, with photos at the sides. */
 .place { position: relative; display: grid; }
 
