@@ -84,9 +84,19 @@ a {
 
 .note > span { color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; }
 
-.home { margin: 0; font-weight: 700; }
+.home { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 
-.home a, .films dt a, .films li a { color: inherit; }
+.home a:first-child { margin-right: auto; font-weight: 700; }
+
+.home [aria-current] { color: var(--quiet); text-decoration: none; }
+
+@media (max-width: 40rem) {
+  .home { gap: 0.25rem clamp(0.5rem, 3.4vw, 1.25rem); font-size: clamp(0.8125rem, 3.9vw, 1rem); }
+  .home a { padding: 0.25rem 0; }
+  .home a:first-child { width: 100%; font-size: 1rem; }
+}
+
+.home a:first-child, .films dt a, .films li a { color: inherit; }
 
 .films dt a, .films li a { text-decoration-color: var(--quiet); }
 
