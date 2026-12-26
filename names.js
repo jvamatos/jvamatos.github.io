@@ -2,9 +2,16 @@
 document.querySelectorAll('.places a[data-place]').forEach(function (name) {
   var place = name.closest('.place');
   var list = place.parentNode;
-  var photos = Array.from(place.querySelectorAll('.sides img'));
+  var photos = Array.from(place.querySelectorAll('.sides img, .sides video'));
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var wait, turn, pointer = '';
+
+  // One of the photos can be a short silent video: it plays from the start on its turn.
+  function film(p) {
+    if (!p.play || calm.matches) { return; }
+    p.currentTime = 0;
+    p.play().catch(function () {});
+  }
 
   // Each photo stays while the next one arrives on the other side.
   function next(t) {
@@ -13,6 +20,7 @@ document.querySelectorAll('.places a[data-place]').forEach(function (name) {
     now.classList.toggle('right', t % 2 === 1);
     now.offsetWidth; // take the new side before it fades in
     photos.forEach(function (p) { p.classList.toggle('show', p === now || p === before); });
+    film(now);
     if (t + 1 < n || (n > 2 && !calm.matches)) {
       if (calm.matches && t) { return; }
       turn = setTimeout(next, t ? 1500 : 700, t + 1);
@@ -22,8 +30,8 @@ document.querySelectorAll('.places a[data-place]').forEach(function (name) {
   function set(open) {
     if (open === place.classList.contains('on')) { return; }
     clearTimeout(turn);
-    if (open && photos.length) { photos.forEach(function (p) { p.loading = 'eager'; }); next(0); }
-    else { photos.forEach(function (p) { p.classList.remove('show'); }); }
+    if (open && photos.length) { photos.forEach(function (p) { if (p.play) { p.preload = 'auto'; } else { p.loading = 'eager'; } }); next(0); }
+    else { photos.forEach(function (p) { p.classList.remove('show'); if (p.play) { p.pause(); } }); }
     place.classList.toggle('on', open);
     list.classList.toggle('open', !!list.querySelector('.on'));
   }
