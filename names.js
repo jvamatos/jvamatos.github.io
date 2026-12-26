@@ -7,17 +7,21 @@ document.querySelectorAll('.places a[data-place]').forEach(function (name) {
   var wait, turn, pointer = '';
 
   // Each photo stays while the next one arrives on the other side.
-  function next(i) {
-    photos.forEach(function (p, k) { p.classList.toggle('show', k === i || k === (i + photos.length - 1) % photos.length && place.dataset.begun === 'yes'); });
-    place.dataset.begun = 'yes';
-    if (photos.length > 2 && !(calm.matches && i > 0)) { turn = setTimeout(next, i ? 1500 : 700, (i + 1) % photos.length); }
-    else if (i === 0 && photos.length === 2) { turn = setTimeout(next, 700, 1); }
+  function next(t) {
+    var n = photos.length, now = photos[t % n], before = t ? photos[(t - 1) % n] : null;
+    now.classList.toggle('left', t % 2 === 0);
+    now.classList.toggle('right', t % 2 === 1);
+    now.offsetWidth; // take the new side before it fades in
+    photos.forEach(function (p) { p.classList.toggle('show', p === now || p === before); });
+    if (t + 1 < n || (n > 2 && !calm.matches)) {
+      if (calm.matches && t) { return; }
+      turn = setTimeout(next, t ? 1500 : 700, t + 1);
+    }
   }
 
   function set(open) {
     if (open === place.classList.contains('on')) { return; }
     clearTimeout(turn);
-    delete place.dataset.begun;
     if (open && photos.length) { photos.forEach(function (p) { p.loading = 'eager'; }); next(0); }
     else { photos.forEach(function (p) { p.classList.remove('show'); }); }
     place.classList.toggle('on', open);

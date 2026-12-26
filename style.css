@@ -612,8 +612,8 @@ body:has(.desk) { overflow-x: clip; }
 @media (min-width: 70rem) {
   .place .sides { position: absolute; top: 50%; right: 0; left: 0; height: 0; }
   .sides img { --tilt: -2.5deg; --up: -56%; position: absolute; top: 0; width: min(18rem, 50vw - 27.5rem); height: auto; transform: translateY(calc(var(--up) + 1.5rem)); }
-  .sides img:nth-child(odd) { right: calc(100% + 1.75rem); }
-  .sides img:nth-child(even) { --tilt: 2deg; --up: -44%; left: calc(100% + 1.75rem); }
+  .sides img.left { right: calc(100% + 1.75rem); }
+  .sides img.right { --tilt: 2deg; --up: -44%; left: calc(100% + 1.75rem); }
   .sides img:nth-child(3n) { --tilt: 1.5deg; --up: -50%; }
   .sides img.show { transform: translateY(var(--up)) rotate(var(--tilt)); }
 }
@@ -623,7 +623,7 @@ body:has(.desk) { overflow-x: clip; }
   .on .sides { display: grid; }
   .on:has(.sides) dd:not(.what, .sides) { display: none; }
   .sides img { grid-row: 1; grid-column: 1; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  .sides img:nth-child(even) { grid-column: 2; }
+  .sides img.right { grid-column: 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
