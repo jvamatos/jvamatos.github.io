@@ -503,7 +503,7 @@ body:has(.desk) { overflow-x: clip; }
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; animation-timing-function: ease; }
 
-/* The hockey video on the about page: the words open and the whole page becomes the match. */
+/* The videos on the about page: the words open and the whole page becomes the video. */
 .clip button {
   padding: 0;
   border: 0;
@@ -546,7 +546,10 @@ body:has(.desk) { overflow-x: clip; }
   transition: --open 0.8s cubic-bezier(0.4, 0, 0.3, 1), transform 0.8s ease-in-out, opacity 0.35s ease-in 0.4s, visibility 0s 0.8s;
 }
 
-.match .clip video {
+/* Here the faces matter most, so this one stays bright. */
+.clip a + video { filter: brightness(0.95); }
+
+.clip.on video {
   --open: var(--far, 300vmax);
   transform: none;
   opacity: 1;
@@ -556,17 +559,22 @@ body:has(.desk) { overflow-x: clip; }
 
 .has-clip main > * { transition: opacity 0.5s ease 0.4s, color 0.4s ease 0.25s, text-shadow 0.3s; }
 
-.has-clip .clip button { transition: color 0.4s ease 0.25s; }
+.has-clip .clip a, .has-clip .clip button { transition: color 0.4s ease 0.25s; }
 
-.match main > :not(.clip) { opacity: 0; transition: opacity 0.7s ease; }
+.match main > :not(.on) { opacity: 0; transition: opacity 0.7s ease; }
 
-.match .clip, .match .clip button { transition: color 0.6s ease 0.3s, text-shadow 0.6s ease 0.6s; }
+.match .on, .match .on a, .match .on button { transition: color 0.6s ease 0.3s, text-shadow 0.6s ease 0.6s; }
 
-.match .clip, .match .clip button { color: #ffffff; text-decoration-color: currentColor; }
+.match .on, .match .on a, .match .on button { color: #ffffff; text-decoration-color: currentColor; }
 
-.match .clip { text-shadow: 0 0 0.75em rgba(0, 0, 0, 0.8); }
+.match .on { text-shadow: 0 0 0.2em rgba(0, 0, 0, 0.7), 0 0 0.5em rgba(0, 0, 0, 0.8), 0 0 1.25em rgba(0, 0, 0, 0.7); }
+
+/* Only the name stays on screen, so the text never covers a face. */
+.match .on:has(a + video) { color: transparent; text-shadow: none; }
+
+.match .on a { text-shadow: 0 0 0.2em rgba(0, 0, 0, 0.7), 0 0 0.5em rgba(0, 0, 0, 0.8), 0 0 1.25em rgba(0, 0, 0, 0.7); }
 
 @media (prefers-reduced-motion: reduce) {
-  .clip video, .match .clip video, .has-clip main > *, .has-clip .clip button { transition: none; }
+  .clip video, .clip.on video, .has-clip main > *, .has-clip .clip a, .has-clip .clip button { transition: none; }
   .clip video { transform: none; }
 }
