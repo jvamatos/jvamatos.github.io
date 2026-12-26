@@ -1,14 +1,10 @@
-// The words open and the whole page becomes a video. On a phone, tap the words; tap anywhere to come back.
+// The words open a video at the side. On a phone, tap the words; tap anywhere to close it.
 document.querySelectorAll('.clip').forEach(function (text) {
   var words = text.querySelector('[data-opens]');
   var video = text.querySelector('video');
   var wait, stop, pointer = '';
 
-  // On an upright screen, use the tall cut if there is one, so nobody is left out at the sides.
-  if (video.dataset.tall && matchMedia('(orientation: portrait)').matches) {
-    video.poster = video.dataset.tallPoster;
-    video.src = video.dataset.tall;
-  }
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   function isOpen() { return text.classList.contains('on'); }
 
@@ -16,18 +12,11 @@ document.querySelectorAll('.clip').forEach(function (text) {
     if (open === isOpen()) { return; }
     clearTimeout(stop);
     if (open) {
-      var r = words.getBoundingClientRect();
-      var x = r.left + r.width / 2, y = r.top + r.height / 2;
-      video.style.setProperty('--x', x + 'px');
-      video.style.setProperty('--y', y + 'px');
-      // The soft edge is half of the circle, so it opens to twice the farthest corner.
-      video.style.setProperty('--far', 2 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
-      video.play().catch(function () {});
+      if (!calm.matches) { video.play().catch(function () {}); }
     } else {
-      stop = setTimeout(function () { video.pause(); video.currentTime = 0; }, 800);
+      stop = setTimeout(function () { video.pause(); video.currentTime = 0; }, 500);
     }
     text.classList.toggle('on', open);
-    document.body.classList.toggle('match', !!document.querySelector('.clip.on'));
     if (words.tagName === 'BUTTON') { words.setAttribute('aria-expanded', open); }
   }
 
