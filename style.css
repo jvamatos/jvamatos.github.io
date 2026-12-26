@@ -670,13 +670,16 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
 
 .index li span { color: var(--quiet); font-size: 0.875rem; font-weight: 400; }
 
-.index-photo { position: sticky; top: 0; z-index: 1; display: block; order: -1; aspect-ratio: 3 / 2; margin-bottom: 1rem; background: var(--bg); box-shadow: 0 0 0 0.75rem var(--bg); }
+.index-photo { position: sticky; top: 0; z-index: 1; display: block; order: -1; aspect-ratio: 3 / 2; margin-bottom: 12rem; background: var(--bg); box-shadow: 0 0 0 0.75rem var(--bg); }
+
+/* The photo leaves together with the last names, so it never covers them. */
+.index:has(.index-photo) ul { margin-top: -11rem; }
 
 .index-photo img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: 0 50%; background: var(--bg); animation: fade 0.35s; }
 
 @media (min-width: 48rem) {
   .index { flex-direction: row-reverse; align-items: flex-start; justify-content: flex-end; gap: 2.5rem; margin-right: calc(-1 * clamp(0rem, (100vw - 53.5rem) / 2, 18rem)); }
-  .index ul { order: 1; flex: none; }
+  .index ul, .index:has(.index-photo) ul { order: 1; flex: none; margin-top: 0; }
   .index-photo { top: 12vh; order: 0; flex: 1; max-width: 105vh; margin: 0.5rem 0 0; box-shadow: none; }
 }
 
