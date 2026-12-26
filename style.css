@@ -579,7 +579,7 @@ body:has(.desk) { overflow-x: clip; }
   .clip video { transform: none; }
 }
 
-/* The names on the about page: what each place is, and room for photos at the sides (<dd class="sides"> with two images). */
+/* The names on the about page: what each place is, with photos at the sides. */
 .place { position: relative; display: grid; }
 
 .place dt { grid-row: 1; }
@@ -604,19 +604,26 @@ body:has(.desk) { overflow-x: clip; }
 
 .place .sides { margin: 0; }
 
+/* The photos take turns: one on the left, one on the right, and then they go. */
+.sides img { opacity: 0; transition: opacity 0.7s ease, transform 1.1s cubic-bezier(0.2, 0, 0.1, 1); }
+
+.sides img.show { opacity: 1; }
+
 @media (min-width: 70rem) {
   .place .sides { position: absolute; top: 50%; right: 0; left: 0; height: 0; }
-  .sides img { position: absolute; top: 0; width: min(18rem, 50vw - 27.5rem); height: auto; transition: transform 0.7s cubic-bezier(0.2, 0, 0.1, 1); }
-  .sides img:first-child { right: calc(100% + 1.75rem); transform: translate(2.5rem, -50%) rotate(0); }
-  .sides img:last-child { left: calc(100% + 1.75rem); transform: translate(-2.5rem, -50%) rotate(0); }
-  .on .sides img:first-child { transform: translate(0, -50%) rotate(-2.5deg); }
-  .on .sides img:last-child { transform: translate(0, -50%) rotate(2deg); }
+  .sides img { --tilt: -2.5deg; --up: -56%; position: absolute; top: 0; width: min(18rem, 50vw - 27.5rem); height: auto; transform: translateY(calc(var(--up) + 1.5rem)); }
+  .sides img:nth-child(odd) { right: calc(100% + 1.75rem); }
+  .sides img:nth-child(even) { --tilt: 2deg; --up: -44%; left: calc(100% + 1.75rem); }
+  .sides img:nth-child(3n) { --tilt: 1.5deg; --up: -50%; }
+  .sides img.show { transform: translateY(var(--up)) rotate(var(--tilt)); }
 }
 
 @media (max-width: 69.99rem) {
-  .place .sides { display: none; grid-row: 3; gap: 0.75rem; margin-bottom: 1.5rem; }
-  .on .sides { display: flex; animation: fade 0.45s; }
-  .sides img { flex: 1; min-width: 0; height: 13rem; object-fit: cover; }
+  .place .sides { display: none; grid-row: 3; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .on .sides { display: grid; }
+  .on:has(.sides) dd:not(.what, .sides) { display: none; }
+  .sides img { grid-row: 1; grid-column: 1; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .sides img:nth-child(even) { grid-column: 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
