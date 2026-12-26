@@ -578,3 +578,47 @@ body:has(.desk) { overflow-x: clip; }
   .clip video, .clip.on video, .has-clip main > *, .has-clip .clip a, .has-clip .clip button { transition: none; }
   .clip video { transform: none; }
 }
+
+/* The names on the about page: what each place is, and room for photos at the sides (<dd class="sides"> with two images). */
+.place { position: relative; display: grid; }
+
+.place dt { grid-row: 1; }
+
+.place dt a { justify-self: start; }
+
+.place dd { grid-row: 2; grid-column: 1; transition: opacity 0.35s ease; }
+
+.place .what { max-width: 38rem; color: var(--text); font-size: 1.125rem; line-height: 1.5; text-wrap: balance; }
+
+.place .what, .place .sides { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+
+.places.open .place { opacity: 0.25; }
+
+.places .place { transition: opacity 0.35s ease; }
+
+.places.open .on { opacity: 1; }
+
+.on dd:not(.what, .sides) { opacity: 0; }
+
+.on .what, .on .sides { opacity: 1; visibility: visible; transition: opacity 0.45s ease 0.1s; }
+
+.place .sides { margin: 0; }
+
+@media (min-width: 70rem) {
+  .place .sides { position: absolute; top: 50%; right: 0; left: 0; height: 0; }
+  .sides img { position: absolute; top: 0; width: min(18rem, 50vw - 27.5rem); height: auto; transition: transform 0.7s cubic-bezier(0.2, 0, 0.1, 1); }
+  .sides img:first-child { right: calc(100% + 1.75rem); transform: translate(2.5rem, -50%) rotate(0); }
+  .sides img:last-child { left: calc(100% + 1.75rem); transform: translate(-2.5rem, -50%) rotate(0); }
+  .on .sides img:first-child { transform: translate(0, -50%) rotate(-2.5deg); }
+  .on .sides img:last-child { transform: translate(0, -50%) rotate(2deg); }
+}
+
+@media (max-width: 69.99rem) {
+  .place .sides { display: none; grid-row: 3; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .on .sides { display: flex; animation: fade 0.45s; }
+  .sides img { flex: 1; min-width: 0; height: 13rem; object-fit: cover; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .places .place, .place dd, .place .what, .place .sides, .sides img { transition: none; }
+}
