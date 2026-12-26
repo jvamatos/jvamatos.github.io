@@ -11,29 +11,35 @@
   words.addEventListener('pointerenter', hi);
   words.addEventListener('click', hi);
 
-  // The name itself shows what it means.
-  var name = title.querySelector('button');
-  var wait, pointer = '';
+  // The name shows what it means, and the Master's opens a cloud that says why.
+  function opens(box) {
+    var name = box.querySelector('button');
+    var wait, pointer = '';
 
-  function open(on) {
-    clearTimeout(wait);
-    title.classList.toggle('open', on);
-    name.setAttribute('aria-expanded', on);
+    function open(on) {
+      clearTimeout(wait);
+      if (on) { box.classList.toggle('under', innerWidth < 928 || name.getBoundingClientRect().top < 200); }
+      box.classList.toggle('open', on);
+      name.setAttribute('aria-expanded', on);
+    }
+
+    name.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') { wait = setTimeout(open, 100, true); }
+    });
+    name.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') { open(false); }
+    });
+    name.addEventListener('pointerdown', function (e) { pointer = e.pointerType; });
+    name.addEventListener('click', function () {
+      if (pointer !== 'mouse') { open(!box.classList.contains('open')); }
+      pointer = '';
+    });
+    document.addEventListener('click', function (e) { if (e.target !== name) { open(false); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); } });
   }
 
-  name.addEventListener('pointerenter', function (e) {
-    if (e.pointerType === 'mouse') { wait = setTimeout(open, 100, true); }
-  });
-  name.addEventListener('pointerleave', function (e) {
-    if (e.pointerType === 'mouse') { open(false); }
-  });
-  name.addEventListener('pointerdown', function (e) { pointer = e.pointerType; });
-  name.addEventListener('click', function () {
-    if (pointer !== 'mouse') { open(!title.classList.contains('open')); }
-    pointer = '';
-  });
-  document.addEventListener('click', function (e) { if (e.target !== name) { open(false); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); } });
+  opens(title);
+  opens(document.querySelector('.why'));
 
   Promise.all(faces.map(function (face) { return face.decode(); })).then(function () { setTimeout(hi, 600); }, function () {});
 })();
