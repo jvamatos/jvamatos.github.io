@@ -869,3 +869,6 @@ main:has(.why.open:not(.under)) .home a:not(:first-child) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .wave svg, .wave.on svg { clip-path: none; transition: none; }
 }
+
+/* The last film watched, right under the title. */
+.films .last { margin: -0.75rem 0 1.25rem; color: var(--quiet); font-size: 0.875rem; }
