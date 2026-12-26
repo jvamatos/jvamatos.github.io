@@ -88,7 +88,6 @@ a {
 
 .home a:first-child { margin-right: auto; font-weight: 700; }
 
-.home [aria-current] { color: var(--quiet); text-decoration: none; }
 
 @media (max-width: 40rem) {
   .home { gap: 0.25rem clamp(0.5rem, 3.4vw, 1.25rem); font-size: clamp(0.8125rem, 3.9vw, 1rem); }
@@ -830,4 +829,27 @@ main:has(.why.open:not(.under)) .home a:not(:first-child) { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .why.open .ink i { animation: none; }
+}
+
+/* The menu: plain dark letters, and a stroke of the pen under the page you are on. */
+.home { column-gap: 1.625rem; }
+
+.home a:not(:first-child) {
+  padding-bottom: 0.3em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232349b8' stroke-width='1.7' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100% / 0 0.45em no-repeat;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-size 0.4s ease-out, opacity 0.2s ease;
+}
+
+.home a:not(:first-child):is(:hover, :focus-visible, [aria-current]) { background-size: 100% 0.45em; }
+
+.home [aria-current] { font-weight: 700; }
+
+@media (max-width: 40rem) {
+  .home { column-gap: min(1.1rem, 3.4vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home a:not(:first-child) { transition: none; }
 }
