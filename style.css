@@ -560,6 +560,27 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
   .by-touch { display: inline; }
 }
 
+/* A face that says hi, very fast. */
+.hi span { position: relative; }
+
+.hi img { position: absolute; top: 50%; left: calc(100% + 1rem); z-index: 2; width: 9rem; max-width: none; height: auto; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-50%) rotate(4deg); }
+
+.hi.now img { animation: hi 0.45s linear; }
+
+@keyframes hi {
+  0% { opacity: 0; visibility: visible; transform: translateY(-40%) rotate(-6deg) scale(0.7); }
+  18%, 78% { opacity: 1; visibility: visible; transform: translateY(-50%) rotate(4deg); }
+  100% { opacity: 0; visibility: visible; transform: translateY(-55%) rotate(7deg) scale(0.9); }
+}
+
+@media (max-width: 40rem) {
+  .hi img { left: calc(100% + 0.5rem); width: 6.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi.now img { animation: none; }
+}
+
 /* The names that open something are underlined by hand. Passing over one draws the line again, darker. */
 .clip [data-opens], .place [data-place] {
   --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232a6185' stroke-opacity='1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
