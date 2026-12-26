@@ -94,6 +94,9 @@
     box.hidden = true;
     main.inert = false;
     document.documentElement.style.overflow = '';
+    // The photo may be one of those behind "See all".
+    var more = links[now].closest('details');
+    if (more) more.open = true;
     links[now].scrollIntoView({ block: 'center' });
     links[now].focus({ preventScroll: true });
   });
