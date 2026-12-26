@@ -11,7 +11,7 @@
   words.addEventListener('pointerenter', hi);
   words.addEventListener('click', hi);
 
-  // The name shows what it means, and the Master's opens a cloud that says why.
+  // The name shows what it means, and the Master's opens a handwritten why.
   function opens(box) {
     var name = box.querySelector('button');
     var wait, pointer = '';
@@ -40,6 +40,16 @@
 
   opens(title);
   opens(document.querySelector('.why'));
+
+  var ink = document.querySelector('.ink');
+  var said = ink.textContent.split(' ');
+  ink.textContent = '';
+  said.forEach(function (word, n) {
+    var i = document.createElement('i');
+    i.style.setProperty('--n', n);
+    i.textContent = word;
+    ink.append(i, ' ');
+  });
 
   Promise.all(faces.map(function (face) { return face.decode(); })).then(function () { setTimeout(hi, 600); }, function () {});
 })();
