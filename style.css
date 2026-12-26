@@ -757,3 +757,31 @@ body:not(.in-place) :is(.back, .ways) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .places .place, .place dd, .place .what, .place .sides, .sides :is(img, video) { transition: none; }
 }
+
+/* The signature at the top, written stroke by stroke when the page opens. It is quicker after the first page. */
+.signature { --pace: 1; display: block; width: 12.5rem; height: auto; fill: none; stroke: #2349b8; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+
+.signed .signature { --pace: 0.4; }
+
+.signature path { stroke-dasharray: 1 2; animation: write calc(var(--for) * var(--pace) * 1s) calc(var(--at) * var(--pace) * 1s) cubic-bezier(0.4, 0.2, 0.6, 0.9) backwards; }
+
+@keyframes write {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.front h1 { margin: 0 0 1.75rem; }
+
+.front .signature { width: 17rem; max-width: 80%; }
+
+/* The tail of the J hangs below the line of the links. */
+.home .signature { margin: -1.05rem 0 -1.6rem; }
+
+@media (max-width: 39.99rem) {
+  .home .signature { margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature path { animation: none; }
+}
