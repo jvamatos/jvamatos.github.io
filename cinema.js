@@ -68,12 +68,15 @@
     room.querySelector('.year').textContent = d.year;
     room.querySelector('.given').textContent = d.stars;
     script.textContent = '';
-    d.review.split('//').forEach(function (part) {
+    // Most films have stars and no review. Those show only the stars.
+    var review = d.review || d.stars;
+    room.querySelector('details').style.visibility = d.review ? '' : 'hidden';
+    review.split('//').forEach(function (part) {
       var p = document.createElement('p');
       p.textContent = part;
       script.appendChild(p);
     });
-    lines = cut(d.review);
+    lines = cut(review);
     line(0);
   }
 
