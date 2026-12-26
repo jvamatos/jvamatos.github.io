@@ -519,7 +519,15 @@ body:has(.desk) { overflow-x: clip; }
 
 .clip button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* How far the video has opened. Registered, so the browser can animate it smoothly. */
+@property --open {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 .clip video {
+  --open: 0px;
   position: fixed;
   top: 0;
   left: 0;
@@ -528,22 +536,37 @@ body:has(.desk) { overflow-x: clip; }
   height: 100%;
   object-fit: cover;
   filter: brightness(0.62);
-  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  -webkit-mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000000 calc(var(--open) * 0.5), transparent var(--open));
+  mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000000 calc(var(--open) * 0.5), transparent var(--open));
+  transform: scale(1.12);
+  transform-origin: var(--x, 50%) var(--y, 50%);
+  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: clip-path 0.45s ease-in, visibility 0s 0.45s;
+  transition: --open 0.8s cubic-bezier(0.4, 0, 0.3, 1), transform 0.8s ease-in-out, opacity 0.35s ease-in 0.4s, visibility 0s 0.8s;
 }
 
-.match .clip video { clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%)); visibility: visible; transition: clip-path 0.9s cubic-bezier(0.5, 0, 0.3, 1); }
+.match .clip video {
+  --open: var(--far, 300vmax);
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition: --open 2.2s cubic-bezier(0.45, 0, 0.25, 1), transform 2.6s cubic-bezier(0.2, 0, 0.1, 1), opacity 0.5s ease-out;
+}
 
-.has-clip main > * { transition: opacity 0.35s, color 0.35s; }
+.has-clip main > * { transition: opacity 0.5s ease 0.4s, color 0.4s ease 0.25s, text-shadow 0.3s; }
 
-.match main > :not(.clip) { opacity: 0; }
+.has-clip .clip button { transition: color 0.4s ease 0.25s; }
+
+.match main > :not(.clip) { opacity: 0; transition: opacity 0.7s ease; }
+
+.match .clip, .match .clip button { transition: color 0.6s ease 0.3s, text-shadow 0.6s ease 0.6s; }
 
 .match .clip, .match .clip button { color: #ffffff; text-decoration-color: currentColor; }
 
 .match .clip { text-shadow: 0 0 0.75em rgba(0, 0, 0, 0.8); }
 
 @media (prefers-reduced-motion: reduce) {
-  .clip video, .match .clip video, .has-clip main > * { transition: none; }
+  .clip video, .match .clip video, .has-clip main > *, .has-clip .clip button { transition: none; }
+  .clip video { transform: none; }
 }

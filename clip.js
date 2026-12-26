@@ -2,7 +2,7 @@
 (function () {
   var button = document.querySelector('.clip button');
   var video = document.querySelector('.clip video');
-  var timer;
+  var wait, stop;
 
   // On an upright screen, use the tall cut, so nobody is left out at the sides.
   if (matchMedia('(orientation: portrait)').matches) {
@@ -12,14 +12,17 @@
 
   function set(open) {
     if (open === document.body.classList.contains('match')) { return; }
-    clearTimeout(timer);
+    clearTimeout(stop);
     if (open) {
       var r = button.getBoundingClientRect();
-      video.style.setProperty('--x', r.left + r.width / 2 + 'px');
-      video.style.setProperty('--y', r.top + r.height / 2 + 'px');
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      video.style.setProperty('--x', x + 'px');
+      video.style.setProperty('--y', y + 'px');
+      // The soft edge is half of the circle, so it opens to twice the farthest corner.
+      video.style.setProperty('--far', 2 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
       video.play().catch(function () {});
     } else {
-      timer = setTimeout(function () { video.pause(); video.currentTime = 0; }, 450);
+      stop = setTimeout(function () { video.pause(); video.currentTime = 0; }, 800);
     }
     document.body.classList.toggle('match', open);
     button.setAttribute('aria-expanded', open);
@@ -27,10 +30,10 @@
 
   // A short wait, so the page doesn't change when the mouse is only passing by.
   button.addEventListener('pointerenter', function (e) {
-    if (e.pointerType === 'mouse') { clearTimeout(timer); timer = setTimeout(set, 120, true); }
+    if (e.pointerType === 'mouse') { clearTimeout(wait); wait = setTimeout(set, 120, true); }
   });
   button.addEventListener('pointerleave', function (e) {
-    if (e.pointerType === 'mouse') { clearTimeout(timer); set(false); }
+    if (e.pointerType === 'mouse') { clearTimeout(wait); set(false); }
   });
   button.addEventListener('click', function (e) {
     if (e.pointerType !== 'mouse') { set(!document.body.classList.contains('match')); }
