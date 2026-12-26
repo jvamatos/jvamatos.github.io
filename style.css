@@ -257,16 +257,7 @@ figcaption { margin-top: 0.375rem; color: var(--quiet); font-size: 0.875rem; }
   .viewer-strip img { height: 3.25rem; }
 }
 
-/* The films page is a small cinema: lights off, one screen, a contact sheet. */
-.dark {
-  --bg: #0f0f10;
-  --text: #e9e7e2;
-  --quiet: #9c9a95;
-  --accent: #ffe08a;
-}
-
-.dark a { text-decoration-color: #6d6548; }
-
+/* The films page is a small cinema: one screen and a contact sheet. */
 .cinema { width: min(62rem, 100vw - 3rem); margin: 2.5rem 0 0 50%; transform: translateX(-50%); }
 
 .screen {
@@ -274,7 +265,6 @@ figcaption { margin-top: 0.375rem; color: var(--quiet); font-size: 0.875rem; }
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #000000;
-  box-shadow: 0 0 6rem rgba(255, 255, 255, 0.06);
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
@@ -344,7 +334,7 @@ figcaption { margin-top: 0.375rem; color: var(--quiet); font-size: 0.875rem; }
 
 .controls button:last-child { margin-right: -0.75rem; }
 
-.dark :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.films :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .cinema details { max-width: 44rem; color: var(--quiet); }
 
@@ -385,7 +375,7 @@ figcaption { margin-top: 0.375rem; color: var(--quiet); font-size: 0.875rem; }
 
 .contact .card { box-shadow: inset 0 0 0 1px #2b2b2d; }
 
-.contact .card:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.contact .card:hover { box-shadow: inset 0 0 0 1px currentColor; }
 
 .contact a span {
   position: absolute;
