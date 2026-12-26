@@ -856,3 +856,16 @@ main:has(.why.open:not(.under)) .home a:not(:first-child) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .home a:not(:first-child) { transition: none; }
 }
+
+/* The waves at the end of every page. */
+.wave { overflow: hidden; margin-top: -1.5rem; padding-bottom: 2.5rem; }
+
+.wave svg { display: block; width: max(100%, 52rem); height: 3.5rem; fill: none; stroke: #2349b8; stroke-width: 1.7; stroke-linecap: round; clip-path: inset(0 100% 0 0); transition: clip-path 0s 0.3s; }
+
+.wave path { vector-effect: non-scaling-stroke; }
+
+.wave.on svg { clip-path: inset(0); transition: clip-path 2.2s cubic-bezier(0.45, 0.1, 0.3, 1) 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wave svg, .wave.on svg { clip-path: none; transition: none; }
+}
