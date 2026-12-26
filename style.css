@@ -634,7 +634,7 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
 .open + .intro > #joao { opacity: 1; visibility: visible; transition: opacity 0.3s ease 0.1s; }
 
 /* The names that open something are underlined by hand. Passing over one draws the line again, darker. */
-.clip [data-opens], .place [data-place], .hi button, .why button, .index li a {
+.clip [data-opens], .place [data-place], .hi button, .why button, .mark, .index li a {
   --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232349b8' stroke-opacity='1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232349b8' stroke-opacity='0.45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   padding-bottom: 0.25em;
@@ -653,10 +653,10 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
   --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 3.4C22 3 60 3.2 98 4.2C74 4.8 48 5.6 30 7.8' fill='none' stroke='%232349b8' stroke-opacity='0.45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
-.hi.open button, .why.open button, :is(.clip [data-opens], .place [data-place], .hi button, .why button):is(:hover, :focus-visible), .clip.on [data-opens] { background-size: 100% 0.45em, 100% 0.45em; }
+.hi.open button, .why.open button, :is(.clip [data-opens], .place [data-place], .hi button, .why button, .mark):is(:hover, :focus-visible), .clip.on [data-opens] { background-size: 100% 0.45em, 100% 0.45em; }
 
 @media (prefers-reduced-motion: reduce) {
-  .clip [data-opens], .place [data-place], .hi button, .why button { transition: none; }
+  .clip [data-opens], .place [data-place], .hi button, .why button, .mark { transition: none; }
 }
 
 /* The photos page: the places on one side, a photo on the other. */
@@ -872,3 +872,30 @@ main:has(.why.open:not(.under)) .home a:not(:first-child) { opacity: 0; }
 
 /* The last film watched, right under the title. */
 .films .last { margin: -0.75rem 0 1.25rem; color: var(--quiet); font-size: 0.875rem; }
+
+/* Handwritten comments in the margin of Thoughts, like notes in a book. */
+p:has(.mark) { position: relative; }
+
+.mark { margin: 0; padding: 0; border: 0; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+
+.mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.aside { display: none; color: var(--accent); font: 1.1875rem/1.45 "Hand", "Bradley Hand", cursive; transform: rotate(-1.5deg); }
+
+.mark[aria-expanded="true"] ~ .aside { display: block; margin-top: 0.375rem; }
+
+.aside i { font-style: normal; animation: word 0.25s calc(var(--n) * 0.06s + 0.05s) ease-out backwards; }
+
+/* With a mouse and no margin, they open over the text, so nothing moves. */
+@media (hover: hover) and (max-width: 75.99rem) {
+  .mark[aria-expanded="true"] ~ .aside { position: absolute; top: calc(var(--top) + 2.1rem); left: 0; z-index: 1; margin: 0; padding: 0.125rem 1rem 0.375rem 0; background: var(--bg); }
+}
+
+/* With room at the side, they go in the margin, next to the words. */
+@media (min-width: 76rem) {
+  .mark[aria-expanded="true"] ~ .aside { position: absolute; top: var(--top); left: calc(100% + 1.75rem); width: min(13rem, 50vw - 28rem); margin: 0; transform: rotate(-3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aside i { animation: none; }
+}
