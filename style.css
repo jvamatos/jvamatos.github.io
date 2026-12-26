@@ -635,7 +635,7 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
 .open + .intro > #joao { opacity: 1; visibility: visible; transition: opacity 0.3s ease 0.1s; }
 
 /* The names that open something are underlined by hand. Passing over one draws the line again, darker. */
-.clip [data-opens], .place [data-place], .hi button {
+.clip [data-opens], .place [data-place], .hi button, .index li a {
   --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232a6185' stroke-opacity='1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C14 4.2 27 3.6 41 4.4S70 6.2 99 2.6' fill='none' stroke='%232a6185' stroke-opacity='0.45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   padding-bottom: 0.25em;
@@ -658,6 +658,49 @@ main:has(> .clip.on) > :not(.on) { opacity: 0.25; }
 
 @media (prefers-reduced-motion: reduce) {
   .clip [data-opens], .place [data-place], .hi button { transition: none; }
+}
+
+/* The photos page: the places on one side, a photo on the other. */
+.index { display: flex; flex-direction: column; margin-top: 1.5rem; }
+
+.index li { display: block; margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.5; }
+
+.index li a { color: #868686; background-image: var(--pen), none; transition: color 0.2s, background-size 0.45s ease-out; }
+
+.index li .on { color: var(--text); background-size: 100% 0.45em, 0; }
+
+.index li span { color: var(--quiet); font-size: 0.875rem; font-weight: 400; }
+
+.index-photo { position: sticky; top: 0; z-index: 1; display: block; order: -1; aspect-ratio: 3 / 2; margin-bottom: 1rem; background: var(--bg); box-shadow: 0 0 0 0.75rem var(--bg); }
+
+.index-photo img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: 0 50%; background: var(--bg); animation: fade 0.35s; }
+
+@media (min-width: 48rem) {
+  .index { flex-direction: row-reverse; align-items: flex-start; justify-content: flex-end; gap: 2.5rem; margin-right: calc(-1 * clamp(0rem, (100vw - 53.5rem) / 2, 18rem)); }
+  .index ul { order: 1; flex: none; }
+  .index-photo { top: 12vh; order: 0; flex: 1; max-width: 105vh; margin: 0.5rem 0 0; box-shadow: none; }
+}
+
+/* One place at a time. */
+.js h2[id], .js h2[id] + .photos, .in-place .home ~ h1, .in-place .home ~ h1 ~ p:not(.back, .ways, h2 + p), .in-place .index { display: none; }
+
+/* The margin keeps the browser at the top of the page when a link goes straight to a place. */
+.js h2.here { display: block; scroll-margin-top: 100vh; margin: 0.25rem 0 0; font-size: 1.625rem; outline: 0; }
+
+.js h2.here + .photos { display: block; }
+
+.here summary { display: none; }
+
+.here details { margin-top: 0; }
+
+.back { margin: 2.5rem 0 0; }
+
+.ways { display: flex; justify-content: space-between; margin-top: 2rem; }
+
+body:not(.in-place) :is(.back, .ways) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .index-photo img, .index li a { animation: none; transition: none; }
 }
 
 /* The names on the about page: what each place is, with photos at the sides. */

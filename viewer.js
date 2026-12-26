@@ -48,8 +48,14 @@
     });
   }
 
+  // The photo that comes n after this one, going round inside the same place.
+  function from(i, n) {
+    var same = links.filter(function (link, k) { return sectionOf(k) === sectionOf(i); });
+    return links.indexOf(same[(same.indexOf(links[i]) + n + same.length) % same.length]);
+  }
+
   function show(i) {
-    now = (i + links.length) % links.length;
+    now = i;
     var link = links[now], small = link.querySelector('img'), wanted = now;
     var section = sectionOf(now);
     if (section !== place) fillStrip(section);
@@ -60,8 +66,8 @@
     var full = new Image();
     full.onload = function () { if (now === wanted) big.src = full.src; };
     full.src = link.href;
-    [now + 1, now - 1].forEach(function (n) {
-      new Image().src = links[(n + links.length) % links.length].href;
+    [1, -1].forEach(function (n) {
+      new Image().src = links[from(now, n)].href;
     });
 
     var picks = [].slice.call(strip.children), at = 0;
@@ -114,20 +120,20 @@
     if (!b) {
       if (e.target === big) {
         var r = big.getBoundingClientRect();
-        show(now + (e.clientX < r.left + r.width / 2 ? -1 : 1));
+        show(from(now, e.clientX < r.left + r.width / 2 ? -1 : 1));
       }
       return;
     }
     if (b.dataset.i) show(+b.dataset.i);
     else if (b.dataset.do === 'close') close();
-    else show(now + (b.dataset.do === 'next' ? 1 : -1));
+    else show(from(now, b.dataset.do === 'next' ? 1 : -1));
   });
 
   document.addEventListener('keydown', function (e) {
     if (box.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'ArrowRight') { e.preventDefault(); show(now + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(now - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(from(now, 1)); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(from(now, -1)); }
   });
 
   var startX = null, startY = 0;
@@ -140,6 +146,6 @@
     if (startX === null) return;
     var dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
     startX = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(now + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(from(now, dx < 0 ? 1 : -1));
   }, { passive: true });
 })();

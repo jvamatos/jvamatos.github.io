@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photos · João Alvarez Matos</title>
   <meta name="description" content="Film photos by João Alvarez Matos.">
-  <link rel="stylesheet" href="style.css?v=47">
+  <link rel="stylesheet" href="style.css?v=48">
   <link rel="icon" href="icon.png?v=2" sizes="180x180" type="image/png">
   <link rel="apple-touch-icon" href="icon.png?v=2">
   <meta property="og:type" content="website">
@@ -17,6 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Two people looking at a green bay below a mountain">
   <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
   <main>
@@ -33,7 +34,31 @@
 
     <p>These are all on film. I took a lot of photos in New York, and when I had them developed, almost everything came back a bit blurred. I was so disappointed that I wondered if I should have spent the money on a good Fujifilm and someone to edit the photos. I’m showing some of them anyway.</p>
 
-    <p><a href="#new-york">New York</a> · <a href="#boston">Boston</a> · <a href="#washington">Washington</a> · <a href="#lisbon">Lisbon</a> · <a href="#norway">Norway</a> · <a href="#ha-giang">Hà Giang</a> · <a href="#vietnam">Hanoi, Hoi An and Saigon</a> · <a href="#laos">Laos</a> · <a href="#cambodia">Cambodia</a> · <a href="#chiang-mai">Chiang Mai</a> · <a href="#bangkok">Bangkok</a> · <a href="#krabi-phuket">Krabi and Phuket</a> · <a href="#kuala-lumpur">Kuala Lumpur</a> · <a href="#singapore">Singapore</a> · <a href="#sydney">Sydney</a> · <a href="#christchurch">Christchurch</a> · <a href="#queenstown">Queenstown</a> · <a href="#wellington-auckland">Wellington and Auckland</a> · <a href="#other">Other places</a></p>
+    <p class="hint"><span class="by-mouse">Pass over a place to see it. Click for all the photos.</span><span class="by-touch">Tap a place for all the photos.</span></p>
+
+    <div class="index" id="places">
+      <ul>
+        <li><a href="#new-york">New York</a> <span>36</span></li>
+        <li><a href="#boston">Boston</a> <span>26</span></li>
+        <li><a href="#washington">Washington</a> <span>21</span></li>
+        <li><a href="#lisbon">Lisbon</a> <span>17</span></li>
+        <li><a href="#norway">Norway</a> <span>20</span></li>
+        <li><a href="#ha-giang">Hà Giang</a> <span>23</span></li>
+        <li><a href="#vietnam">Hanoi, Hoi An and Saigon</a> <span>24</span></li>
+        <li><a href="#laos">Laos</a> <span>10</span></li>
+        <li><a href="#cambodia">Cambodia</a> <span>18</span></li>
+        <li><a href="#chiang-mai">Chiang Mai</a> <span>18</span></li>
+        <li><a href="#bangkok">Bangkok</a> <span>14</span></li>
+        <li><a href="#krabi-phuket">Krabi and Phuket</a> <span>16</span></li>
+        <li><a href="#kuala-lumpur">Kuala Lumpur</a> <span>12</span></li>
+        <li><a href="#singapore">Singapore</a> <span>5</span></li>
+        <li><a href="#sydney">Sydney</a> <span>9</span></li>
+        <li><a href="#christchurch">Christchurch</a> <span>5</span></li>
+        <li><a href="#queenstown">Queenstown</a> <span>15</span></li>
+        <li><a href="#wellington-auckland">Wellington and Auckland</a> <span>11</span></li>
+        <li><a href="#other">Other places</a> <span>5</span></li>
+      </ul>
+    </div>
 
     <h2 id="new-york">New York</h2>
     <div class="photos">
@@ -1274,6 +1299,7 @@
     <h2>Say hello</h2>
     <p>Write to me at <a href="mailto:joaoalvarezmatos@gmail.com">joaoalvarezmatos@gmail.com</a>, in Portuguese or English, or find me on <a href="https://www.linkedin.com/in/jo%C3%A3oalvarezmatos/">LinkedIn</a>, <a href="https://x.com/jvamatos">X</a>, <a href="https://www.instagram.com/jvamatos/">Instagram</a> and <a href="https://letterboxd.com/reiquina/">Letterboxd</a>.</p>
   </main>
-  <script src="viewer.js?v=5"></script>
+  <script src="viewer.js?v=6"></script>
+  <script src="places.js?v=1" onerror="document.documentElement.className = ''"></script>
 </body>
 </html>
