@@ -126,7 +126,11 @@
     });
   });
   desk.querySelector('.pull').addEventListener('click', pull);
-  sheet.addEventListener('click', function () { if (steps.length) { end(); } });
+  // Click the paper: first it finishes typing, then it makes way for another one.
+  sheet.addEventListener('click', function () {
+    if (steps.length) { return end(); }
+    if (String(getSelection()) === '' && !sheet.classList.contains('out')) { pull(); }
+  });
 
   desk.hidden = false;
   show(items[0]);
