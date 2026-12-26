@@ -114,28 +114,6 @@ a:focus-visible {
 
 figure { margin: 0; }
 
-/* Rows go wider than the text; every photo in a row has the same height. */
-.photos {
-  width: min(75rem, 100vw - 3rem);
-  margin: 1rem 0 0 50%;
-  transform: translateX(-50%);
-}
-
-.row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
-
-.row figure { flex: calc(var(--r) * 10) 1 40%; min-width: 0; }
-
-.row .wide { flex-basis: 100%; order: -1; }
-
-.row img { display: block; width: 100%; height: auto; }
-
-@media (min-width: 40rem) {
-  .row { flex-wrap: nowrap; }
-  .row figure, .row .wide { flex-basis: 0; order: 0; }
-}
-
-figcaption { margin-top: 0.375rem; color: var(--quiet); font-size: 0.875rem; }
-
 .source { margin-top: -0.5rem; color: var(--quiet); font-size: 0.875rem; }
 
 /* The viewer that opens when you click a photo. */
@@ -499,4 +477,137 @@ figcaption { margin-top: 0.375rem; color: var(--quiet); font-size: 0.875rem; }
 @media (prefers-reduced-motion: reduce) {
   .sheet.out, .sheet.in, .caret::before { animation: none; }
   .pencil { transition: none; }
+}
+
+/* The photos page is a light table: strips of film, and a loupe to look closer. */
+@font-face {
+  font-family: "Hand";
+  src: url("fonts/hand.woff2") format("woff2");
+  font-display: swap;
+}
+
+.table {
+  --h: 7.5rem;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.75rem 2.5rem;
+  width: min(84rem, 100vw - 2rem);
+  margin: 2.5rem 0 0 50%;
+  padding: 2.5rem;
+  border: 0.75rem solid #d3d5d6;
+  border-radius: 0.5rem;
+  background: radial-gradient(ellipse at 50% 30%, #ffffff 40%, #eef4f8);
+  box-shadow: inset 0 0 0 1px #a9adaf, inset 0 0 3.5rem rgba(150, 185, 210, 0.35), 0 0.75rem 2.5rem rgba(0, 0, 0, 0.12);
+  transform: translateX(-50%);
+}
+
+.roll { min-width: 0; max-width: 100%; }
+
+.roll h2 {
+  margin: 0 0 0.25rem;
+  color: #c0322b;
+  font: 2.25rem/1 "Hand", "Bradley Hand", cursive;
+  scroll-margin-top: 1.5rem;
+  transform: rotate(-1.5deg);
+  transform-origin: 0 100%;
+}
+
+.roll .photos { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+
+.strip {
+  position: relative;
+  display: flex;
+  gap: 0.375rem;
+  padding: 1.375rem 0.5rem;
+  background: #17120f;
+}
+
+.strip:nth-child(3n + 1) { transform: rotate(-0.35deg); }
+
+.strip:nth-child(3n) { transform: rotate(0.3deg); }
+
+/* The holes along both edges of the film. */
+.strip::before, .strip::after {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  left: 0.25rem;
+  height: 0.4375rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Crect x='3' width='6' height='7' rx='1.5' fill='%23f7fafc'/%3E%3C/svg%3E") 0 0 / 0.75rem 0.4375rem repeat-x;
+}
+
+.strip::before { top: 0.25rem; }
+
+.strip::after { bottom: 0.25rem; }
+
+.strip figure { position: relative; flex: none; }
+
+.strip figure::before {
+  content: attr(data-n);
+  position: absolute;
+  top: -0.625rem;
+  left: 0.125rem;
+  color: #e39a3c;
+  font-size: 0.5rem;
+  line-height: 0.625rem;
+}
+
+.strip a { display: block; }
+
+.strip img { display: block; width: calc(var(--h) * var(--r)); height: var(--h); object-fit: cover; }
+
+.strip a:focus-visible { outline: 3px solid #e39a3c; outline-offset: 0; }
+
+.strip figcaption {
+  position: absolute;
+  top: calc(100% + 1.5rem);
+  left: 0;
+  margin: 0;
+  color: #c0322b;
+  font: 1.375rem/1 "Hand", "Bradley Hand", cursive;
+  white-space: nowrap;
+}
+
+.photos:has(figcaption) { row-gap: 3rem; padding-bottom: 1.5rem; }
+
+.loupe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 17rem;
+  height: 17rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #f7fafc;
+  box-shadow: 0 0 0 0.625rem #1d1d1f, 0 0 0 0.6875rem #55585b, 0 1.25rem 2.5rem 0.5rem rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.loupe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 1.75rem rgba(0, 0, 0, 0.45);
+}
+
+.loupe[hidden] { display: none; }
+
+.loupe-view { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+.loupe .strip { position: absolute; }
+
+.looking, .looking a { cursor: none; }
+
+/* On a phone each place is one long strip that you pull sideways. */
+@media (max-width: 47rem) {
+  .table { --h: 9.5rem; display: block; width: 100vw; padding: 1.75rem 0 0.5rem; border-width: 0.5rem 0; border-radius: 0; }
+  .roll { margin-bottom: 2rem; }
+  .roll h2 { margin-left: 1.5rem; }
+  .roll .photos { flex-wrap: nowrap; gap: 0; padding-left: 1.5rem; overflow-x: auto; }
+  .roll .strip { flex: none; margin-right: -1px; padding-right: 0; transform: none; }
+  .roll .strip:last-child { padding-right: 0.5rem; }
+  .photos:has(figcaption) { gap: 1rem; padding-bottom: 2.25rem; }
 }

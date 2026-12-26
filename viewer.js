@@ -78,6 +78,7 @@
   }
 
   function open(i) {
+    document.dispatchEvent(new Event('viewer'));
     box.hidden = false;
     main.inert = true;
     document.documentElement.style.overflow = 'hidden';
@@ -94,7 +95,7 @@
     box.hidden = true;
     main.inert = false;
     document.documentElement.style.overflow = '';
-    links[now].scrollIntoView({ block: 'center' });
+    links[now].scrollIntoView({ block: 'center', inline: 'center' });
     links[now].focus({ preventScroll: true });
   });
 
