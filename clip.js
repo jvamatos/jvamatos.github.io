@@ -4,6 +4,12 @@
   var video = document.querySelector('.clip video');
   var timer;
 
+  // On an upright screen, use the tall cut, so nobody is left out at the sides.
+  if (matchMedia('(orientation: portrait)').matches) {
+    video.poster = 'hockey-tall.jpg?v=1';
+    video.src = 'hockey-tall.mp4?v=1';
+  }
+
   function set(open) {
     if (open === document.body.classList.contains('match')) { return; }
     clearTimeout(timer);
